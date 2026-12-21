@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAVIDAD · РОЖДЕСТВО — Aile &amp; Tati</title>
-  <!-- Tailwind CSS -->
+  <title>NAVIDAD · РОЖДЕСТВО — For Tati</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -34,6 +32,10 @@
   </script>
 
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     html, body {
       background-color: #FAF7F2;
       color: #151816;
@@ -41,32 +43,56 @@
       overflow-x: hidden;
     }
 
-    /* Subtle editorial paper grain */
     .paper-grain {
       background-image: radial-gradient(rgba(19, 59, 46, 0.045) 1px, transparent 0);
       background-size: 24px 24px;
     }
 
-    /* Massive tight-tracked magazine poster type */
+    /* Slightly scaled down for balance and breathing room */
     .hero-navidad {
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
-      font-size: clamp(4.8rem, 13.8vw, 13.5rem);
-      line-height: 0.86;
-      letter-spacing: -0.055em;
+      font-size: clamp(3.9rem, 10.6vw, 9.8rem);
+      line-height: 0.88;
+      letter-spacing: -0.05em;
       text-transform: uppercase;
     }
 
     .hero-russian {
       font-family: 'Unbounded', sans-serif;
       font-weight: 800;
-      font-size: clamp(2.1rem, 5.8vw, 5.6rem);
-      line-height: 0.96;
-      letter-spacing: -0.04em;
+      font-size: clamp(1.75rem, 4.4vw, 4.1rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
       text-transform: uppercase;
     }
 
-    /* Glossy Ornament Navigation ("Pelotitas") */
+    .section-display {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.85rem, 3.6vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+    }
+
+    /* Equal-width ornament navigation */
+    .ornament-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 76px);
+      gap: 16px;
+      align-items: start;
+      justify-items: center;
+    }
+
+    .ornament-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      text-decoration: none;
+    }
+
     .pelotita {
       position: relative;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
@@ -84,60 +110,68 @@
       pointer-events: none;
     }
     .ornament-link:hover .pelotita {
-      transform: scale(1.24) translateY(-2px);
+      transform: scale(1.22) translateY(-2px);
       box-shadow: 0 10px 20px rgba(19, 59, 46, 0.22);
     }
     .ornament-label {
-      opacity: 0;
-      transform: translateY(-4px);
-      transition: all 0.25s ease;
+      opacity: 0.72;
+      transform: translateY(0);
+      transition: opacity 0.25s ease, color 0.25s ease;
       pointer-events: none;
     }
     .ornament-link:hover .ornament-label {
       opacity: 1;
-      transform: translateY(0);
+      color: #D93829;
     }
 
-    /* Editorial Postcard frames sitting behind typography */
+    /* Postcards sitting behind the title, popping forward on hover */
     .postcard-backdrop {
-      box-shadow: 0 26px 60px -22px rgba(19, 59, 46, 0.22), 0 4px 14px rgba(0, 0, 0, 0.05);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-    }
-    .postcard-backdrop:hover {
-      opacity: 0.96 !important;
-      transform: rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 26px 60px -22px rgba(19, 59, 46, 0.24), 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+      will-change: transform, opacity;
     }
 
-    /* Slow entrance: title readable first, postcards drift up behind */
+    .postcard-ba {
+      z-index: 10;
+      opacity: 0.76;
+      transform: rotate(-6deg);
+    }
+    .postcard-ba:hover {
+      z-index: 35;
+      opacity: 1;
+      transform: rotate(-1deg) scale(1.12) translate(26px, -8px);
+      box-shadow: 0 38px 80px -18px rgba(19, 59, 46, 0.36);
+    }
+
+    .postcard-uu {
+      z-index: 10;
+      opacity: 0.76;
+      transform: rotate(5.5deg);
+    }
+    .postcard-uu:hover {
+      z-index: 35;
+      opacity: 1;
+      transform: rotate(1deg) scale(1.12) translate(-26px, -8px);
+      box-shadow: 0 38px 80px -18px rgba(19, 59, 46, 0.36);
+    }
+
     @keyframes titleReveal {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes cardDrift {
-      from { opacity: 0; transform: translateY(38px) rotate(var(--tilt, 0deg)); }
-      to   { opacity: var(--card-opacity, 0.72); transform: translateY(0) rotate(var(--tilt, 0deg)); }
-    }
-
     .title-reveal {
       animation: titleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    .card-drift-1 {
-      --tilt: -6deg;
-      --card-opacity: 0.74;
-      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+
+    .gift-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
     }
-    .card-drift-2 {
-      --tilt: 5.5deg;
-      --card-opacity: 0.74;
-      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
-    }
-    .card-drift-3 {
-      --tilt: 3.5deg;
-      --card-opacity: 0.66;
-      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+    .gift-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(217, 56, 41, 0.45);
+      box-shadow: 0 24px 50px -24px rgba(19, 59, 46, 0.25);
     }
 
-    /* Desktop-first guard */
     @media (max-width: 899px) {
       #desktop-guard { display: flex !important; }
       #editorial-page { display: none !important; }
@@ -146,7 +180,6 @@
 </head>
 <body class="paper-grain antialiased selection:bg-crimson selection:text-cream">
 
-  <!-- Desktop-only notice for small screens -->
   <div id="desktop-guard" class="hidden fixed inset-0 z-50 bg-cream items-center justify-center p-8 text-center">
     <div class="max-w-sm border border-forest/20 bg-white/70 p-8">
       <p class="font-display text-2xl text-forest tracking-tight mb-3">NAVIDAD</p>
@@ -156,56 +189,47 @@
     </div>
   </div>
 
-  <!-- Main Desktop Editorial Landing Page -->
-  <div id="editorial-page" class="min-h-screen flex flex-col justify-between relative overflow-hidden">
+  <div id="editorial-page" class="min-h-screen flex flex-col relative overflow-hidden">
 
-    <!-- Minimal Top Navigation Bar -->
+    <!-- Top Navigation Bar -->
     <header class="w-full px-10 lg:px-16 pt-7 pb-4 flex items-center justify-between relative z-40">
-      <a href="#top" class="inline-flex items-center gap-3 group">
+      <a href="#top" class="inline-flex items-center gap-3 group" onmouseenter="playNote(0)">
         <span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block transition-transform group-hover:scale-125"></span>
-        <span class="font-sans text-[11px] font-bold tracking-[0.22em] uppercase text-forest">
-          AILE &amp; TATI <span class="text-forest/35 mx-1.5">·</span> 1 YR 6 DAYS
-        </span>
+        <span class="font-serif italic text-xl text-forest tracking-wide">para Tati</span>
       </a>
 
-      <!-- Glossy Christmas Ornament Baubles ("Pelotitas") -->
-      <nav aria-label="Section navigation" class="flex items-start gap-7">
-        <a href="#top" class="ornament-link flex flex-col items-center group">
+      <!-- Centered/Balanced Ornament Baubles ("Pelotitas") with Soft Melody -->
+      <nav aria-label="Section navigation" class="ornament-nav">
+        <a href="#top" class="ornament-link" onmouseenter="playNote(0)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FF6B5C] via-crimson to-[#8E1B12] border border-forest/20"></span>
-          <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Hero</span>
+          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Home</span>
         </a>
-        <a href="#voice" class="ornament-link flex flex-col items-center group">
+        <a href="#voice" class="ornament-link" onmouseenter="playNote(1)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#347D64] via-forest to-[#092119] border border-forest/20"></span>
-          <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Voice</span>
+          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">My Voice</span>
         </a>
-        <a href="#playlist" class="ornament-link flex flex-col items-center group">
+        <a href="#playlist" class="ornament-link" onmouseenter="playNote(2)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FFFFFF] via-sky to-[#6D9EB3] border border-forest/20"></span>
-          <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Playlist</span>
+          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Songs</span>
         </a>
-        <a href="#gifts" class="ornament-link flex flex-col items-center group">
-          <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
-          <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FFF1F0] via-blush to-[#C9857E] border border-forest/20"></span>
-          <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Gifts</span>
-        </a>
-        <a href="#puzzle" class="ornament-link flex flex-col items-center group">
+        <a href="#gifts" class="ornament-link" onmouseenter="playNote(3)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FCE29F] via-[#E5B853] to-[#9E741B] border border-forest/20"></span>
-          <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Puzzle</span>
+          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">For You</span>
         </a>
       </nav>
     </header>
 
-    <!-- MAIN HERO SECTION -->
-    <main id="top" class="relative flex-1 flex flex-col items-center justify-center px-10 lg:px-16 py-12 min-h-[78vh]">
-      <div class="relative w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-16">
+    <!-- HERO SECTION -->
+    <main id="top" class="relative flex flex-col items-center justify-center px-10 lg:px-16 py-10 min-h-[82vh]">
+      <div class="relative w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-14">
 
-        <!-- BACKGROUND LAYER (z-10): Postcards sitting BEHIND the title -->
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-10">
-          <!-- Buenos Aires Summer (+32°C) -->
-          <figure class="postcard-backdrop card-drift-1 absolute -top-2 left-[1%] lg:left-[3%] w-52 lg:w-60 bg-white/95 p-2.5 pb-4 border border-forest/10">
+        <!-- Two Larger Background Postcards (Hover brings each to the front) -->
+        <div class="pointer-events-none absolute inset-0 z-10">
+          <figure class="postcard-backdrop postcard-ba pointer-events-auto cursor-pointer absolute top-2 left-[1%] lg:left-[3%] w-72 lg:w-80 bg-white/95 p-3 pb-5 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F7E6C4]">
               <img
                 src="IMAGES/ba-1.jpg"
@@ -219,16 +243,15 @@
                 <circle cx="176" cy="54" r="34" fill="#D93829" fill-opacity="0.85"/>
                 <path d="M0 128Q60 112 120 128T240 122V180H0V128Z" fill="#133B2E"/>
               </svg>
-              <span class="absolute top-2 right-2 bg-cream/90 text-crimson text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase">+32°C</span>
+              <span class="absolute top-2.5 right-2.5 bg-cream/95 text-crimson text-[10px] font-bold px-2.5 py-0.5 tracking-wider uppercase">+32°C</span>
             </div>
-            <figcaption class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+            <figcaption class="mt-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
               <span>Buenos Aires</span>
               <span class="text-crimson">Summer</span>
             </figcaption>
           </figure>
 
-          <!-- Ulan-Ude Winter (-20°C) -->
-          <figure class="postcard-backdrop card-drift-2 absolute -top-4 right-[1%] lg:right-[3%] w-52 lg:w-60 bg-white/95 p-2.5 pb-4 border border-forest/10">
+          <figure class="postcard-backdrop postcard-uu pointer-events-auto cursor-pointer absolute bottom-0 right-[1%] lg:right-[3%] w-72 lg:w-80 bg-white/95 p-3 pb-5 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-sky">
               <img
                 src="IMAGES/uu-1.jpg"
@@ -242,75 +265,227 @@
                 <path d="M0 124L52 78L108 118L164 68L240 120V180H0V124Z" fill="#B8D2DF"/>
                 <path d="M0 138Q70 122 140 136T240 130V180H0V138Z" fill="#FAF7F2"/>
               </svg>
-              <span class="absolute top-2 right-2 bg-cream/90 text-forest text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase">-20°C</span>
+              <span class="absolute top-2.5 right-2.5 bg-cream/95 text-forest text-[10px] font-bold px-2.5 py-0.5 tracking-wider uppercase">-20°C</span>
             </div>
-            <figcaption class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+            <figcaption class="mt-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
               <span>Ulan-Ude</span>
-              <span class="text-sky bg-forest px-1.5 py-0.5">Snow</span>
-            </figcaption>
-          </figure>
-
-          <!-- Lower-left subtle frame -->
-          <figure class="postcard-backdrop card-drift-3 absolute -bottom-10 left-[6%] lg:left-[10%] w-40 lg:w-44 bg-white/95 p-2 pb-3 border border-forest/10">
-            <div class="relative aspect-square w-full overflow-hidden bg-blush">
-              <img
-                src="IMAGES/together-1.jpg"
-                alt="Christmas together"
-                class="w-full h-full object-cover"
-                onload="this.nextElementSibling.style.display='none'"
-                onerror="this.style.display='none'"
-              />
-              <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="180" height="180" fill="#F4D8D4"/>
-                <circle cx="90" cy="90" r="44" fill="#D93829" fill-opacity="0.85"/>
-              </svg>
-            </div>
-            <figcaption class="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-forest/75 text-center">
-              Dec 25 · Together
+              <span class="text-sky bg-forest px-2 py-0.5">Winter</span>
             </figcaption>
           </figure>
         </div>
 
-        <!-- Soft cream veil so typography stays crisp and legible over the photos -->
+        <!-- Soft Veil for Crisp Readability -->
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute inset-x-10 inset-y-6 z-15 rounded-full bg-cream/55 blur-3xl"
+          class="pointer-events-none absolute inset-x-16 inset-y-8 z-15 rounded-full bg-cream/65 blur-3xl"
         ></div>
 
-        <!-- FOREGROUND LAYER (z-20): Massive Editorial Typography -->
-        <div class="title-reveal relative z-20 text-center select-none px-6 py-4">
+        <!-- Foreground Editorial Titles -->
+        <div class="title-reveal relative z-20 text-center select-none px-6 py-4 pointer-events-none">
           <h1 class="hero-navidad text-forest drop-shadow-[0_2px_18px_rgba(250,247,242,0.95)]">
             NAVIDAD
           </h1>
           <h2 class="hero-russian text-crimson mt-2 drop-shadow-[0_2px_14px_rgba(250,247,242,0.95)]">
             РОЖДЕСТВО
           </h2>
-          <p class="font-serif italic text-3xl lg:text-4xl text-forest/85 tracking-wide mt-6">
+          <p class="font-serif italic text-3xl lg:text-4xl text-forest/85 tracking-wide mt-5">
             navidad juntas
           </p>
         </div>
-
       </div>
     </main>
 
-    <!-- Bottom Subtle Editorial Footer Strip -->
-    <footer class="w-full px-10 lg:px-16 pb-7 pt-4 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-forest/65 relative z-30 border-t border-forest/10">
+    <!-- SECTION 1: A LITTLE PIECE OF MY VOICE -->
+    <section id="voice" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
+      <div class="grid grid-cols-12 gap-12 items-end">
+        <div class="col-span-7">
+          <p class="font-serif italic text-2xl text-crimson mb-2">chapter i</p>
+          <h2 class="section-display text-forest">A Little Piece of My Voice</h2>
+        </div>
+        <div class="col-span-5 text-right">
+          <p class="text-sm text-forest/70 leading-relaxed font-serif italic text-xl">
+            For the nights we miss calling each other, saved right where you can keep it.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 bg-white/85 border border-forest/12 p-10 shadow-[0_24px_60px_-28px_rgba(19,59,46,0.22)]">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson">Voice Note</p>
+            <p class="font-serif italic text-3xl text-forest mt-1">Merry Christmas, my love</p>
+          </div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-forest/55">AUDIO/tati-note.mp3</span>
+        </div>
+        <audio controls preload="metadata" class="w-full">
+          <source src="AUDIO/tati-note.mp3" type="audio/mpeg" />
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SONGS FOR OUR WINTER & SUMMER -->
+    <section id="playlist" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
+      <div class="grid grid-cols-12 gap-12 items-end mb-12">
+        <div class="col-span-7">
+          <p class="font-serif italic text-2xl text-crimson mb-2">chapter ii</p>
+          <h2 class="section-display text-forest">Songs for Our Winter &amp; Summer</h2>
+        </div>
+        <div class="col-span-5">
+          <p class="text-sm text-forest/75 leading-relaxed">
+            Songs I carried through my heat while thinking of your snow—plus the one from my favorite Christmas movie that you asked to watch with me.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-12 gap-8 items-start">
+        <div class="col-span-7 bg-white/85 border border-forest/12 divide-y divide-forest/10">
+          <div class="px-8 py-5 flex items-center justify-between">
+            <div class="flex items-baseline gap-5">
+              <span class="font-serif italic text-2xl text-crimson">01</span>
+              <div>
+                <p class="font-medium text-forest text-base">River</p>
+                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Joni Mitchell</p>
+              </div>
+            </div>
+            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1971</span>
+          </div>
+          <div class="px-8 py-5 flex items-center justify-between">
+            <div class="flex items-baseline gap-5">
+              <span class="font-serif italic text-2xl text-crimson">02</span>
+              <div>
+                <p class="font-medium text-forest text-base">Have Yourself a Merry Little Christmas</p>
+                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Phoebe Bridgers</p>
+              </div>
+            </div>
+            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">2018</span>
+          </div>
+          <div class="px-8 py-5 flex items-center justify-between">
+            <div class="flex items-baseline gap-5">
+              <span class="font-serif italic text-2xl text-crimson">03</span>
+              <div>
+                <p class="font-medium text-forest text-base">A Long December</p>
+                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Counting Crows</p>
+              </div>
+            </div>
+            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1996</span>
+          </div>
+          <div class="px-8 py-5 flex items-center justify-between">
+            <div class="flex items-baseline gap-5">
+              <span class="font-serif italic text-2xl text-crimson">04</span>
+              <div>
+                <p class="font-medium text-forest text-base">Last Christmas</p>
+                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Wham!</p>
+              </div>
+            </div>
+            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1984</span>
+          </div>
+        </div>
+
+        <aside class="col-span-5 bg-forest text-cream p-9 shadow-[0_24px_60px_-24px_rgba(19,59,46,0.38)]">
+          <p class="font-serif italic text-xl text-blush">our movie night song</p>
+          <h3 class="font-display text-2xl uppercase tracking-tight mt-2 leading-tight">
+            The Song Waiting for Us
+          </h3>
+          <p class="mt-4 text-sm text-cream/85 leading-relaxed">
+            Replace this note with the exact song and Christmas movie you shared that you want to watch together—saved here until we finally press play side by side.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TWO THINGS WAITING FOR YOU -->
+    <section id="gifts" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
+      <div class="grid grid-cols-12 gap-12 items-end mb-12">
+        <div class="col-span-7">
+          <p class="font-serif italic text-2xl text-crimson mb-2">chapter iii</p>
+          <h2 class="section-display text-forest">Two Things Waiting for You</h2>
+        </div>
+        <div class="col-span-5">
+          <p class="text-sm text-forest/75 leading-relaxed">
+            I'm keeping the real gifts private until I can place them in your hands. Tap each card for a gentle whisper.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8">
+        <button
+          type="button"
+          onclick="toggleHint(this, 'First gift: tucked safely away for the day I finally get to hug you in person.')"
+          class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
+        >
+          <p class="font-serif italic text-2xl text-crimson">keepsake i</p>
+          <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
+          <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleHint(this, 'Second gift: chosen just to make your milder spring or autumn days feel a little warmer.')"
+          class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
+        >
+          <p class="font-serif italic text-2xl text-crimson">keepsake ii</p>
+          <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
+          <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full px-10 lg:px-16 py-8 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-forest/65 relative z-30 border-t border-forest/10">
       <div class="flex items-center gap-3">
         <span>Buenos Aires 34.6°S</span>
         <span class="text-crimson font-bold">↔</span>
         <span>Ulan-Ude 51.8°N</span>
       </div>
-
-      <div class="hidden lg:block text-forest/45 tracking-[0.24em]">
-        Photos loaded from /IMAGES
-      </div>
-
-      <div class="flex items-center gap-2.5 text-forest">
-        <span>Scroll</span>
-        <span class="inline-block animate-bounce text-crimson">↓</span>
+      <div class="font-serif italic text-lg normal-case tracking-normal text-forest">
+        with all my love, Aile
       </div>
     </footer>
-
   </div>
+
+  <script>
+    // Soft, delicate hover melody (C5 - E5 - G5 - B5)
+    let audioCtx = null;
+    const notes = [523.25, 659.25, 783.99, 987.77];
+
+    function playNote(index) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!audioCtx) audioCtx = new AudioContext();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(notes[index % notes.length], now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1600, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.6);
+    }
+
+    function toggleHint(card, text) {
+      const hint = card.querySelector('.hint-text');
+      hint.textContent = text;
+      hint.classList.remove('text-forest/65');
+      hint.classList.add('text-forest', 'font-medium');
+    }
+  </script>
 </body>
 </html>
