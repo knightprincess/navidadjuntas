@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAVIDAD · РОЖДЕСТВО — Aile & Tati</title>
+  <title>NAVIDAD · РОЖДЕСТВО — Aile &amp; Tati</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Syne / Anton for massive editorial display, Inter for crisp captions, Cormorant Garamond for subtle italic subtitle -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -84,7 +84,7 @@
       pointer-events: none;
     }
     .ornament-link:hover .pelotita {
-      transform: scale(1.28) translateY(-2px);
+      transform: scale(1.24) translateY(-2px);
       box-shadow: 0 10px 20px rgba(19, 59, 46, 0.22);
     }
     .ornament-label {
@@ -98,39 +98,43 @@
       transform: translateY(0);
     }
 
-    /* Editorial Postcard frames */
-    .postcard-frame {
-      box-shadow: 0 24px 55px -18px rgba(19, 59, 46, 0.24), 0 4px 12px rgba(0, 0, 0, 0.06);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    /* Editorial Postcard frames sitting behind typography */
+    .postcard-backdrop {
+      box-shadow: 0 26px 60px -22px rgba(19, 59, 46, 0.22), 0 4px 14px rgba(0, 0, 0, 0.05);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
-    .postcard-frame:hover {
-      transform: rotate(0deg) scale(1.04) translateY(-6px) !important;
-      box-shadow: 0 34px 70px -16px rgba(19, 59, 46, 0.32), 0 6px 16px rgba(0, 0, 0, 0.08);
-      z-index: 30;
-    }
-
-    /* Smooth view crossfade */
-    .hero-view {
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .hero-view.view-hidden {
-      opacity: 0;
-      transform: translateY(14px) scale(0.98);
-      pointer-events: none;
-      position: absolute;
-      inset: 0;
+    .postcard-backdrop:hover {
+      opacity: 0.96 !important;
+      transform: rotate(0deg) scale(1.03) !important;
     }
 
-    /* Subtle float for sparkles */
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-10px) rotate(4deg); }
+    /* Slow entrance: title readable first, postcards drift up behind */
+    @keyframes titleReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .float-slow {
-      animation: gentleFloat 5s ease-in-out infinite;
+    @keyframes cardDrift {
+      from { opacity: 0; transform: translateY(38px) rotate(var(--tilt, 0deg)); }
+      to   { opacity: var(--card-opacity, 0.72); transform: translateY(0) rotate(var(--tilt, 0deg)); }
     }
-    .float-delay {
-      animation: gentleFloat 6s ease-in-out 1.2s infinite;
+
+    .title-reveal {
+      animation: titleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .card-drift-1 {
+      --tilt: -6deg;
+      --card-opacity: 0.74;
+      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    }
+    .card-drift-2 {
+      --tilt: 5.5deg;
+      --card-opacity: 0.74;
+      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+    }
+    .card-drift-3 {
+      --tilt: 3.5deg;
+      --card-opacity: 0.66;
+      animation: cardDrift 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
     }
 
     /* Desktop-first guard */
@@ -156,8 +160,7 @@
   <div id="editorial-page" class="min-h-screen flex flex-col justify-between relative overflow-hidden">
 
     <!-- Minimal Top Navigation Bar -->
-    <header class="w-full px-10 lg:px-14 pt-7 pb-4 flex items-center justify-between relative z-40">
-      <!-- Left: Minimal Logo -->
+    <header class="w-full px-10 lg:px-16 pt-7 pb-4 flex items-center justify-between relative z-40">
       <a href="#top" class="inline-flex items-center gap-3 group">
         <span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block transition-transform group-hover:scale-125"></span>
         <span class="font-sans text-[11px] font-bold tracking-[0.22em] uppercase text-forest">
@@ -165,37 +168,28 @@
         </span>
       </a>
 
-      <!-- Right: Horizontal Row of Glossy Christmas Ornament Baubles ("Pelotitas") -->
+      <!-- Glossy Christmas Ornament Baubles ("Pelotitas") -->
       <nav aria-label="Section navigation" class="flex items-start gap-7">
-        <!-- Hero -->
         <a href="#top" class="ornament-link flex flex-col items-center group">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FF6B5C] via-crimson to-[#8E1B12] border border-forest/20"></span>
           <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Hero</span>
         </a>
-
-        <!-- Voice -->
         <a href="#voice" class="ornament-link flex flex-col items-center group">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#347D64] via-forest to-[#092119] border border-forest/20"></span>
           <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Voice</span>
         </a>
-
-        <!-- Playlist -->
         <a href="#playlist" class="ornament-link flex flex-col items-center group">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FFFFFF] via-sky to-[#6D9EB3] border border-forest/20"></span>
           <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Playlist</span>
         </a>
-
-        <!-- Gifts -->
         <a href="#gifts" class="ornament-link flex flex-col items-center group">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FFF1F0] via-blush to-[#C9857E] border border-forest/20"></span>
           <span class="ornament-label mt-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Gifts</span>
         </a>
-
-        <!-- Puzzle -->
         <a href="#puzzle" class="ornament-link flex flex-col items-center group">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#FCE29F] via-[#E5B853] to-[#9E741B] border border-forest/20"></span>
@@ -205,165 +199,93 @@
     </header>
 
     <!-- MAIN HERO SECTION -->
-    <main id="top" class="relative flex-1 flex flex-col items-center justify-center px-8 lg:px-14 py-6 min-h-[76vh]">
+    <main id="top" class="relative flex-1 flex flex-col items-center justify-center px-10 lg:px-16 py-12 min-h-[78vh]">
+      <div class="relative w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-16">
 
-      <!-- Subtle Corner Toggle Switch (Compare Both Landing Page Ideas) -->
-      <div class="absolute top-2 right-10 lg:right-14 z-40 flex items-center gap-1 p-1 rounded-full bg-white/80 backdrop-blur-sm border border-forest/15 shadow-sm">
-        <button
-          id="btn-postcards"
-          onclick="switchHeroView('postcards')"
-          class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all bg-forest text-cream"
-        >
-          BA × Ulan-Ude Postcards
-        </button>
-        <button
-          id="btn-tree"
-          onclick="switchHeroView('tree')"
-          class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all text-forest/70 hover:text-forest"
-        >
-          Cute Christmas Tree
-        </button>
-      </div>
-
-      <!-- Layered Stage for Typography + Toggleable Visuals -->
-      <div class="relative w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-10">
-
-        <!-- VIEW 1 (DEFAULT): BA × Ulan-Ude Postcards Collage -->
-        <div id="view-postcards" class="hero-view absolute inset-0 pointer-events-none z-20">
-          <!-- Postcard 1: Buenos Aires Summer (+32°C) -->
-          <div
-            onclick="triggerUpload('img-ba')"
-            style="transform: rotate(-7deg);"
-            title="Click to replace with your real Buenos Aires photo"
-            class="postcard-frame pointer-events-auto cursor-pointer absolute top-2 left-[2%] lg:left-[5%] w-56 lg:w-64 bg-white p-2.5 pb-4 border border-forest/10"
-          >
+        <!-- BACKGROUND LAYER (z-10): Postcards sitting BEHIND the title -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-10">
+          <!-- Buenos Aires Summer (+32°C) -->
+          <figure class="postcard-backdrop card-drift-1 absolute -top-2 left-[1%] lg:left-[3%] w-52 lg:w-60 bg-white/95 p-2.5 pb-4 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F7E6C4]">
-              <img id="img-ba" src="" alt="" class="hidden w-full h-full object-cover" />
-              <!-- Editorial SVG placeholder artwork -->
-              <svg id="svg-ba" viewBox="0 0 240 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <img
+                src="IMAGES/ba-1.jpg"
+                alt="Christmas in Buenos Aires"
+                class="w-full h-full object-cover"
+                onload="this.nextElementSibling.style.display='none'"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 240 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="240" height="180" fill="#FBE6BF"/>
-                <circle cx="176" cy="54" r="34" fill="#D93829" fill-opacity="0.88"/>
+                <circle cx="176" cy="54" r="34" fill="#D93829" fill-opacity="0.85"/>
                 <path d="M0 128Q60 112 120 128T240 122V180H0V128Z" fill="#133B2E"/>
-                <path d="M44 134L54 68M54 68C36 62 24 72 18 82M54 68C48 48 64 40 76 42M54 68C72 56 88 66 94 78" stroke="#133B2E" stroke-width="5" stroke-linecap="round"/>
-                <rect x="128" y="102" width="18" height="28" fill="#FAF7F2" fill-opacity="0.85"/>
-                <rect x="150" y="92" width="22" height="38" fill="#FAF7F2" fill-opacity="0.9"/>
               </svg>
               <span class="absolute top-2 right-2 bg-cream/90 text-crimson text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase">+32°C</span>
-              <div class="absolute inset-0 bg-forest/0 hover:bg-forest/35 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
-                <span class="text-cream text-[11px] font-semibold tracking-wider uppercase bg-forest/80 px-2.5 py-1">Upload Photo</span>
-              </div>
             </div>
-            <div class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+            <figcaption class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
               <span>Buenos Aires</span>
               <span class="text-crimson">Summer</span>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
 
-          <!-- Postcard 2: Ulan-Ude Winter (-20°C) -->
-          <div
-            onclick="triggerUpload('img-uu')"
-            style="transform: rotate(6deg);"
-            title="Click to replace with your real Ulan-Ude photo"
-            class="postcard-frame pointer-events-auto cursor-pointer absolute top-0 right-[2%] lg:right-[5%] w-56 lg:w-64 bg-white p-2.5 pb-4 border border-forest/10"
-          >
+          <!-- Ulan-Ude Winter (-20°C) -->
+          <figure class="postcard-backdrop card-drift-2 absolute -top-4 right-[1%] lg:right-[3%] w-52 lg:w-60 bg-white/95 p-2.5 pb-4 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-sky">
-              <img id="img-uu" src="" alt="" class="hidden w-full h-full object-cover" />
-              <!-- Editorial SVG placeholder artwork -->
-              <svg id="svg-uu" viewBox="0 0 240 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <img
+                src="IMAGES/uu-1.jpg"
+                alt="Christmas in Ulan-Ude"
+                class="w-full h-full object-cover"
+                onload="this.nextElementSibling.style.display='none'"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 240 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="240" height="180" fill="#DCEBF2"/>
-                <circle cx="62" cy="48" r="22" fill="#FAF7F2"/>
                 <path d="M0 124L52 78L108 118L164 68L240 120V180H0V124Z" fill="#B8D2DF"/>
                 <path d="M0 138Q70 122 140 136T240 130V180H0V138Z" fill="#FAF7F2"/>
-                <path d="M182 142L194 94L206 142H182Z" fill="#133B2E"/>
-                <path d="M186 118L194 84L202 118H186Z" fill="#133B2E"/>
-                <circle cx="40" cy="70" r="3" fill="#FFFFFF"/>
-                <circle cx="118" cy="42" r="2.5" fill="#FFFFFF"/>
-                <circle cx="204" cy="56" r="3" fill="#FFFFFF"/>
-                <circle cx="152" cy="34" r="2" fill="#FFFFFF"/>
               </svg>
               <span class="absolute top-2 right-2 bg-cream/90 text-forest text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase">-20°C</span>
-              <div class="absolute inset-0 bg-forest/0 hover:bg-forest/35 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
-                <span class="text-cream text-[11px] font-semibold tracking-wider uppercase bg-forest/80 px-2.5 py-1">Upload Photo</span>
-              </div>
             </div>
-            <div class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
+            <figcaption class="mt-2.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.14em] text-forest">
               <span>Ulan-Ude</span>
               <span class="text-sky bg-forest px-1.5 py-0.5">Snow</span>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
 
-          <!-- Postcard 3: Smaller Bottom-Left Polaroid (Christmas Night Lights) -->
-          <div
-            onclick="triggerUpload('img-extra')"
-            style="transform: rotate(4deg);"
-            title="Click to replace with your own photo"
-            class="postcard-frame pointer-events-auto cursor-pointer absolute -bottom-8 left-[9%] lg:left-[14%] w-44 lg:w-48 bg-white p-2 pb-3.5 border border-forest/10"
-          >
+          <!-- Lower-left subtle frame -->
+          <figure class="postcard-backdrop card-drift-3 absolute -bottom-10 left-[6%] lg:left-[10%] w-40 lg:w-44 bg-white/95 p-2 pb-3 border border-forest/10">
             <div class="relative aspect-square w-full overflow-hidden bg-blush">
-              <img id="img-extra" src="" alt="" class="hidden w-full h-full object-cover" />
-              <svg id="svg-extra" viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <img
+                src="IMAGES/together-1.jpg"
+                alt="Christmas together"
+                class="w-full h-full object-cover"
+                onload="this.nextElementSibling.style.display='none'"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 180 180" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <rect width="180" height="180" fill="#F4D8D4"/>
-                <circle cx="90" cy="90" r="46" fill="#D93829"/>
-                <path d="M90 22V44" stroke="#133B2E" stroke-width="4" stroke-linecap="round"/>
-                <rect x="78" y="38" width="24" height="12" rx="3" fill="#133B2E"/>
-                <circle cx="72" cy="74" r="10" fill="#FAF7F2" fill-opacity="0.55"/>
+                <circle cx="90" cy="90" r="44" fill="#D93829" fill-opacity="0.85"/>
               </svg>
-              <div class="absolute inset-0 bg-forest/0 hover:bg-forest/35 transition-colors flex items-center justify-center opacity-0 hover:opacity-100">
-                <span class="text-cream text-[10px] font-semibold tracking-wider uppercase bg-forest/80 px-2 py-1">Upload</span>
-              </div>
             </div>
-            <p class="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-forest/75 text-center">Dec 25 · Together</p>
-          </div>
+            <figcaption class="mt-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-forest/75 text-center">
+              Dec 25 · Together
+            </figcaption>
+          </figure>
         </div>
 
-        <!-- VIEW 2: Cute Dribbble-Style Flat Vector Christmas Tree -->
-        <div id="view-tree" class="hero-view view-hidden absolute inset-0 flex items-center justify-center pointer-events-none z-0">
-          <!-- Playful bold geometric backdrop circles -->
-          <div class="absolute w-[440px] h-[440px] rounded-full bg-blush/65 -translate-x-28 -translate-y-8"></div>
-          <div class="absolute w-[280px] h-[280px] rounded-full bg-sky/75 translate-x-44 translate-y-20"></div>
+        <!-- Soft cream veil so typography stays crisp and legible over the photos -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-10 inset-y-6 z-15 rounded-full bg-cream/55 blur-3xl"
+        ></div>
 
-          <!-- Big Cute Flat-Vector Christmas Tree SVG -->
-          <svg viewBox="0 0 420 460" class="relative w-[360px] lg:w-[430px] h-auto float-slow drop-shadow-[0_24px_40px_rgba(19,59,46,0.14)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Ground pill shadow -->
-            <ellipse cx="210" cy="422" rx="110" ry="16" fill="#133B2E" fill-opacity="0.1"/>
-            <!-- Trunk -->
-            <rect x="182" y="346" width="56" height="72" rx="22" fill="#D93829"/>
-            <!-- Bottom tier -->
-            <path d="M72 356C56 356 48 338 58 324L188 188C200 174 220 174 232 188L362 324C372 338 364 356 348 356H72Z" fill="#133B2E"/>
-            <!-- Middle tier -->
-            <path d="M104 266C88 266 80 248 92 234L192 128C202 116 218 116 228 128L328 234C340 248 332 266 316 266H104Z" fill="#1B513F"/>
-            <!-- Top tier -->
-            <path d="M138 182C124 182 118 166 128 154L196 76C204 66 216 66 224 76L292 154C302 166 296 182 282 182H138Z" fill="#246B53"/>
-            <!-- Glowing Star Topper -->
-            <path d="M210 18L222 46L252 48L228 66L236 96L210 78L184 96L192 66L168 48L198 46L210 18Z" fill="#F2C14E"/>
-            <!-- Cute rounded ornaments -->
-            <circle cx="148" cy="306" r="18" fill="#D93829"/>
-            <circle cx="142" cy="300" r="5" fill="#FAF7F2" fill-opacity="0.7"/>
-            <circle cx="268" cy="312" r="20" fill="#F4D8D4"/>
-            <circle cx="262" cy="305" r="6" fill="#FFFFFF" fill-opacity="0.7"/>
-            <circle cx="212" cy="242" r="17" fill="#DCEBF2"/>
-            <circle cx="206" cy="236" r="5" fill="#FFFFFF" fill-opacity="0.8"/>
-            <circle cx="156" cy="222" r="13" fill="#F2C14E"/>
-            <circle cx="258" cy="206" r="14" fill="#D93829"/>
-            <circle cx="182" cy="146" r="11" fill="#F4D8D4"/>
-            <circle cx="238" cy="152" r="12" fill="#DCEBF2"/>
-            <!-- Playful sparkles -->
-            <path d="M88 124L93 138L107 143L93 148L88 162L83 148L69 143L83 138L88 124Z" fill="#D93829" class="float-delay"/>
-            <path d="M336 112L340 124L352 128L340 132L336 144L332 132L320 128L332 124L336 112Z" fill="#133B2E"/>
-            <circle cx="322" cy="246" r="6" fill="#F2C14E"/>
-            <circle cx="96" cy="264" r="7" fill="#DCEBF2"/>
-          </svg>
-        </div>
-
-        <!-- OVERSIZED EDITORIAL TYPOGRAPHY (Centerpiece for both views) -->
-        <div class="relative z-10 text-center select-none px-4">
-          <h1 class="hero-navidad text-forest drop-shadow-[0_1px_0_rgba(250,247,242,0.9)]">
+        <!-- FOREGROUND LAYER (z-20): Massive Editorial Typography -->
+        <div class="title-reveal relative z-20 text-center select-none px-6 py-4">
+          <h1 class="hero-navidad text-forest drop-shadow-[0_2px_18px_rgba(250,247,242,0.95)]">
             NAVIDAD
           </h1>
-          <h2 class="hero-russian text-crimson mt-1">
+          <h2 class="hero-russian text-crimson mt-2 drop-shadow-[0_2px_14px_rgba(250,247,242,0.95)]">
             РОЖДЕСТВО
           </h2>
-          <p class="font-serif italic text-3xl lg:text-4xl text-forest/85 tracking-wide mt-5">
+          <p class="font-serif italic text-3xl lg:text-4xl text-forest/85 tracking-wide mt-6">
             navidad juntas
           </p>
         </div>
@@ -372,7 +294,7 @@
     </main>
 
     <!-- Bottom Subtle Editorial Footer Strip -->
-    <footer class="w-full px-10 lg:px-14 pb-7 pt-4 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-forest/65 relative z-30 border-t border-forest/10">
+    <footer class="w-full px-10 lg:px-16 pb-7 pt-4 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em] text-forest/65 relative z-30 border-t border-forest/10">
       <div class="flex items-center gap-3">
         <span>Buenos Aires 34.6°S</span>
         <span class="text-crimson font-bold">↔</span>
@@ -380,7 +302,7 @@
       </div>
 
       <div class="hidden lg:block text-forest/45 tracking-[0.24em]">
-        Click any postcard to add your own photo
+        Photos loaded from /IMAGES
       </div>
 
       <div class="flex items-center gap-2.5 text-forest">
@@ -390,58 +312,5 @@
     </footer>
 
   </div>
-
-  <!-- Hidden reusable file input for postcard photo replacement -->
-  <input id="postcard-file-input" type="file" accept="image/*" class="hidden" onchange="handlePostcardUpload(event)" />
-
-  <script>
-    let activeTargetImgId = null;
-
-    // Switch between the two hero concepts cleanly
-    function switchHeroView(view) {
-      const postcardsView = document.getElementById('view-postcards');
-      const treeView = document.getElementById('view-tree');
-      const btnPostcards = document.getElementById('btn-postcards');
-      const btnTree = document.getElementById('btn-tree');
-
-      if (view === 'postcards') {
-        postcardsView.classList.remove('view-hidden');
-        treeView.classList.add('view-hidden');
-        btnPostcards.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all bg-forest text-cream';
-        btnTree.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all text-forest/70 hover:text-forest';
-      } else {
-        treeView.classList.remove('view-hidden');
-        postcardsView.classList.add('view-hidden');
-        btnTree.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all bg-forest text-cream';
-        btnPostcards.className = 'px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all text-forest/70 hover:text-forest';
-      }
-    }
-
-    // Trigger file picker when clicking a postcard frame
-    function triggerUpload(imgId) {
-      activeTargetImgId = imgId;
-      document.getElementById('postcard-file-input').click();
-    }
-
-    // Replace SVG placeholder with uploaded photo
-    function handlePostcardUpload(event) {
-      const file = event.target.files[0];
-      if (!file || !activeTargetImgId) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = document.getElementById(activeTargetImgId);
-        const svgId = activeTargetImgId.replace('img-', 'svg-');
-        const svg = document.getElementById(svgId);
-        if (img) {
-          img.src = e.target.result;
-          img.classList.remove('hidden');
-        }
-        if (svg) svg.classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-      event.target.value = '';
-    }
-  </script>
 </body>
 </html>
