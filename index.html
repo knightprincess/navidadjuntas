@@ -25,6 +25,7 @@
             crimson: '#D93829',
             blush: '#F4D8D4',
             sky: '#DCEBF2',
+            gold: '#E5B853',
             ink: '#151816',
           },
         },
@@ -70,8 +71,8 @@
     .section-display {
       font-family: 'Unbounded', sans-serif;
       font-weight: 800;
-      font-size: clamp(1.85rem, 3.6vw, 3.2rem);
-      line-height: 1.04;
+      font-size: clamp(1.7rem, 3.1vw, 2.85rem);
+      line-height: 1.06;
       letter-spacing: -0.035em;
       text-transform: uppercase;
     }
@@ -114,7 +115,6 @@
       box-shadow: 0 10px 20px rgba(19, 59, 46, 0.22);
     }
 
-    /* Labels appear ONLY on hover */
     .ornament-label {
       opacity: 0;
       transform: translateY(-4px);
@@ -166,18 +166,61 @@
       animation: titleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .gift-card {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-    }
-    .gift-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(217, 56, 41, 0.45);
-      box-shadow: 0 24px 50px -24px rgba(19, 59, 46, 0.25);
-    }
-
     .track-btn.is-active {
       background-color: rgba(19, 59, 46, 0.08);
       border-left: 3px solid #D93829;
+    }
+
+    /* Playful Gift Box Wrapping */
+    .gift-stage {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .gift-stage:hover:not(.is-locked) {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 60px -24px rgba(19, 59, 46, 0.28);
+    }
+
+    .gift-box-crimson {
+      background: linear-gradient(145deg, #FF7A6D 0%, #D93829 58%, #9A1E14 100%);
+      box-shadow: inset 3px 3px 10px rgba(255, 255, 255, 0.42), 0 18px 34px -14px rgba(217, 56, 41, 0.45);
+    }
+
+    .gift-box-sky {
+      background: linear-gradient(145deg, #FFFFFF 0%, #DCEBF2 56%, #7FA8BC 100%);
+      box-shadow: inset 3px 3px 10px rgba(255, 255, 255, 0.72), 0 18px 34px -14px rgba(19, 59, 46, 0.24);
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3deg) scale(1.02); }
+      50% { transform: rotate(3deg) scale(1.03); }
+      75% { transform: rotate(-2deg) scale(1.01); }
+    }
+    .gift-wiggle {
+      animation: giftWiggle 0.45s ease;
+    }
+
+    /* Confetti burst */
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall var(--dur, 2.2s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 102vh, 0) rotate(var(--spin, 540deg));
+        opacity: 0;
+      }
     }
 
     @media (max-width: 899px) {
@@ -302,15 +345,15 @@
       </div>
     </main>
 
-    <!-- SECTION 1: A LITTLE PIECE OF MY VOICE -->
+    <!-- SECTION 1: VOICE NOTE -->
     <section id="voice" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end">
         <div class="col-span-7">
-          <p class="font-script text-3xl text-crimson mb-1">chapter i</p>
-          <h2 class="section-display text-forest">A Little Piece of My Voice</h2>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson mb-2">gift 01</p>
+          <h2 class="section-display text-forest">A Voice Note From Me</h2>
         </div>
         <div class="col-span-5 text-right">
-          <p class="text-sm text-forest/70 leading-relaxed font-serif italic text-xl">
+          <p class="font-serif italic text-xl text-forest/75 leading-relaxed">
             For the nights we miss calling each other, saved right where you can keep it.
           </p>
         </div>
@@ -331,12 +374,12 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SONGS FOR OUR WINTER & SUMMER (8 Tracks + Right YouTube Player) -->
+    <!-- SECTION 2: A CHRISTMAS PLAYLIST -->
     <section id="playlist" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end mb-12">
         <div class="col-span-7">
-          <p class="font-script text-3xl text-crimson mb-1">chapter ii</p>
-          <h2 class="section-display text-forest">Songs for Our Winter &amp; Summer</h2>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson mb-2">gift 02</p>
+          <h2 class="section-display text-forest">A Christmas Playlist</h2>
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
@@ -346,15 +389,13 @@
       </div>
 
       <div class="grid grid-cols-12 gap-8 items-start">
-        <!-- Left: 8-Song List -->
         <div id="track-list" class="col-span-7 bg-white/85 border border-forest/12 divide-y divide-forest/10"></div>
 
-        <!-- Right: Rectangle YouTube Player + Navigation Controls -->
         <aside class="col-span-5 bg-forest text-cream p-7 border border-forest/20 shadow-[0_24px_60px_-24px_rgba(19,59,46,0.38)] sticky top-24">
           <div class="flex items-center justify-between gap-3 mb-4">
             <div>
-              <p id="player-tag" class="font-script text-2xl text-blush leading-none">playlist track</p>
-              <h3 id="player-title" class="font-display text-lg uppercase tracking-tight mt-1.5 leading-snug">
+              <p id="player-tag" class="text-[10px] font-bold uppercase tracking-[0.2em] text-blush">playlist track</p>
+              <h3 id="player-title" class="font-display text-lg uppercase tracking-tight mt-1 leading-snug">
                 River
               </h3>
               <p id="player-artist" class="text-xs uppercase tracking-[0.14em] text-cream/70 mt-0.5">
@@ -364,7 +405,6 @@
             <span id="player-index" class="text-xs font-semibold uppercase tracking-[0.18em] text-blush/90">01 / 08</span>
           </div>
 
-          <!-- Embedded YouTube Video Rectangle -->
           <div class="relative aspect-video w-full bg-ink/80 border border-cream/15 overflow-hidden mb-5">
             <iframe
               id="yt-player"
@@ -376,7 +416,6 @@
             ></iframe>
           </div>
 
-          <!-- Previous / Play-Toggle / Next Controls -->
           <div class="grid grid-cols-3 gap-2.5">
             <button
               type="button"
@@ -409,40 +448,158 @@
       </div>
     </section>
 
-    <!-- SECTION 3: TWO THINGS WAITING FOR YOU -->
+    <!-- SECTION 3: PHYSICAL GIFTS WAITING FOR YOU -->
     <section id="gifts" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end mb-12">
         <div class="col-span-7">
-          <p class="font-script text-3xl text-crimson mb-1">chapter iii</p>
-          <h2 class="section-display text-forest">Two Things Waiting for You</h2>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson mb-2">gift 03</p>
+          <h2 class="section-display text-forest">Physical Gifts Waiting for You</h2>
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            I'm keeping the real gifts private until I can place them in your hands. Tap each card for a gentle whisper.
+            You're my family too—so I bought you two real presents waiting safely for the day we meet. Click each gift to reveal the shapes.
           </p>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-8">
-        <button
-          type="button"
-          onclick="toggleHint(this, 'First gift: tucked safely away for the day I finally get to hug you in person.')"
-          class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
-        >
-          <p class="font-script text-3xl text-crimson">keepsake i</p>
-          <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
-          <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
-        </button>
+      <div class="grid grid-cols-2 gap-10">
+        <!-- Gift 1: Crimson & Gold Ribbon -->
+        <div id="gift-card-0" class="gift-stage bg-white/90 border border-forest/15 p-9 flex flex-col items-center text-center relative">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson mb-6">gift one</p>
 
-        <button
-          type="button"
-          onclick="toggleHint(this, 'Second gift: chosen just to make your milder spring or autumn days feel a little warmer.')"
-          class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
-        >
-          <p class="font-script text-3xl text-crimson">keepsake ii</p>
-          <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
-          <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
-        </button>
+          <button
+            type="button"
+            id="gift-box-btn-0"
+            onclick="handleGiftClick(0)"
+            class="group relative w-44 h-44 cursor-pointer focus:outline-none"
+            aria-label="Open first wrapped gift"
+          >
+            <!-- Bow -->
+            <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
+              <span class="w-8 h-6 rounded-full border-4 border-gold bg-cream/80 -rotate-12"></span>
+              <span class="w-4 h-4 rounded-full bg-gold z-10"></span>
+              <span class="w-8 h-6 rounded-full border-4 border-gold bg-cream/80 rotate-12"></span>
+            </div>
+            <!-- Lid -->
+            <div class="gift-box-crimson w-full h-11 rounded-md border border-forest/15 relative z-10 flex items-center justify-center">
+              <span class="w-8 h-full bg-gold/95"></span>
+            </div>
+            <!-- Body -->
+            <div class="gift-box-crimson w-40 mx-auto h-32 -mt-1 rounded-b-md border border-forest/15 relative flex items-center justify-center">
+              <span class="w-8 h-full bg-gold/95"></span>
+            </div>
+          </button>
+
+          <!-- One-time confirmation prompt -->
+          <div id="gift-confirm-0" class="hidden mt-6 bg-cream border border-forest/15 px-5 py-4 w-full max-w-sm">
+            <p class="text-sm font-medium text-forest">Do you really want to know? (One-time peek)</p>
+            <div class="mt-3 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onclick="confirmOpenGift(0)"
+                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] bg-forest text-cream hover:bg-crimson transition-colors cursor-pointer"
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                onclick="cancelOpenGift(0)"
+                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] border border-forest/25 text-forest hover:bg-forest/5 transition-colors cursor-pointer"
+              >
+                No
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed shape hint (stays locked after Yes) -->
+          <div id="gift-reveal-0" class="hidden mt-6 w-full max-w-sm bg-cream border border-forest/15 p-4">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-blush/55 border border-forest/10 flex items-center justify-center">
+              <img
+                src="IMAGESNAVIDAD/gift-1-shape.png"
+                alt="Shape hint for first gift"
+                class="w-full h-full object-contain"
+                onload="this.nextElementSibling.style.display='none'"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 260 150" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="64" y="28" width="132" height="94" rx="18" fill="#133B2E" fill-opacity="0.14" stroke="#133B2E" stroke-dasharray="6 6" stroke-width="2.5"/>
+                <circle cx="130" cy="75" r="24" fill="#D93829" fill-opacity="0.22"/>
+              </svg>
+            </div>
+            <p class="mt-3 text-xs uppercase tracking-[0.16em] text-forest/75 font-semibold">
+              Peeked once · Shape clue unlocked
+            </p>
+          </div>
+        </div>
+
+        <!-- Gift 2: Sky/Cream & Blush Ribbon -->
+        <div id="gift-card-1" class="gift-stage bg-white/90 border border-forest/15 p-9 flex flex-col items-center text-center relative">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-forest mb-6">gift two</p>
+
+          <button
+            type="button"
+            id="gift-box-btn-1"
+            onclick="handleGiftClick(1)"
+            class="group relative w-44 h-44 cursor-pointer focus:outline-none"
+            aria-label="Open second wrapped gift"
+          >
+            <!-- Bow -->
+            <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
+              <span class="w-8 h-6 rounded-full border-4 border-blush bg-cream/90 -rotate-12"></span>
+              <span class="w-4 h-4 rounded-full bg-crimson z-10"></span>
+              <span class="w-8 h-6 rounded-full border-4 border-blush bg-cream/90 rotate-12"></span>
+            </div>
+            <!-- Lid -->
+            <div class="gift-box-sky w-full h-11 rounded-md border border-forest/15 relative z-10 flex items-center justify-center">
+              <span class="w-8 h-full bg-blush/95"></span>
+            </div>
+            <!-- Body -->
+            <div class="gift-box-sky w-40 mx-auto h-32 -mt-1 rounded-b-md border border-forest/15 relative flex items-center justify-center">
+              <span class="w-8 h-full bg-blush/95"></span>
+            </div>
+          </button>
+
+          <!-- One-time confirmation prompt -->
+          <div id="gift-confirm-1" class="hidden mt-6 bg-cream border border-forest/15 px-5 py-4 w-full max-w-sm">
+            <p class="text-sm font-medium text-forest">Do you really want to know? (One-time peek)</p>
+            <div class="mt-3 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onclick="confirmOpenGift(1)"
+                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] bg-forest text-cream hover:bg-crimson transition-colors cursor-pointer"
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                onclick="cancelOpenGift(1)"
+                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] border border-forest/25 text-forest hover:bg-forest/5 transition-colors cursor-pointer"
+              >
+                No
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed shape hint (stays locked after Yes) -->
+          <div id="gift-reveal-1" class="hidden mt-6 w-full max-w-sm bg-cream border border-forest/15 p-4">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-sky/55 border border-forest/10 flex items-center justify-center">
+              <img
+                src="IMAGESNAVIDAD/gift-2-shape.png"
+                alt="Shape hint for second gift"
+                class="w-full h-full object-contain"
+                onload="this.nextElementSibling.style.display='none'"
+                onerror="this.style.display='none'"
+              />
+              <svg viewBox="0 0 260 150" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="130" cy="75" rx="68" ry="40" fill="#133B2E" fill-opacity="0.14" stroke="#133B2E" stroke-dasharray="6 6" stroke-width="2.5"/>
+                <circle cx="130" cy="75" r="18" fill="#E5B853" fill-opacity="0.32"/>
+              </svg>
+            </div>
+            <p class="mt-3 text-xs uppercase tracking-[0.16em] text-forest/75 font-semibold">
+              Peeked once · Shape clue unlocked
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -453,7 +610,7 @@
         <span class="text-crimson font-bold">↔</span>
         <span>Ulan-Ude 51.8°N</span>
       </div>
-      <div class="font-script text-2xl normal-case tracking-normal text-forest">
+      <div class="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-forest/75">
         with all my love, Aile
       </div>
     </footer>
@@ -464,18 +621,24 @@
     let audioCtx = null;
     const notes = [523.25, 659.25, 783.99, 987.77];
 
-    function playNote(index) {
+    function ensureAudioCtx() {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) return;
+      if (!AudioContext) return null;
       if (!audioCtx) audioCtx = new AudioContext();
       if (audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
+      return audioCtx;
+    }
 
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const gain = audioCtx.createGain();
+    function playNote(index) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
 
       osc.type = 'sine';
       osc.frequency.setValueAtTime(notes[index % notes.length], now);
@@ -489,13 +652,87 @@
 
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
 
       osc.start(now);
       osc.stop(now + 0.6);
     }
 
-    // 8-song playlist data (replace ytId values with your exact YouTube video IDs)
+    // Soft surprise chime when opening a gift
+    function playGiftChime() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const chord = [523.25, 659.25, 783.99, 1046.5];
+      chord.forEach((freq, i) => {
+        const now = ctx.currentTime + i * 0.07;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.03, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      });
+    }
+
+    // Light pastel & gold confetti burst
+    function launchConfetti() {
+      const palette = ['#D93829', '#133B2E', '#E5B853', '#F4D8D4', '#DCEBF2'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = palette[i % palette.length];
+        piece.style.setProperty('--drift', `${(Math.random() - 0.5) * 220}px`);
+        piece.style.setProperty('--spin', `${(Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540)}deg`);
+        piece.style.setProperty('--dur', `${1.7 + Math.random() * 1.2}s`);
+        piece.style.animationDelay = `${Math.random() * 0.25}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3200);
+      }
+    }
+
+    // One-time gift reveal state
+    const giftOpened = [false, false];
+
+    function handleGiftClick(index) {
+      if (giftOpened[index]) return;
+      const boxBtn = document.getElementById(`gift-box-btn-${index}`);
+      const confirmBox = document.getElementById(`gift-confirm-${index}`);
+      boxBtn.classList.remove('gift-wiggle');
+      void boxBtn.offsetWidth;
+      boxBtn.classList.add('gift-wiggle');
+      confirmBox.classList.remove('hidden');
+    }
+
+    function cancelOpenGift(index) {
+      if (giftOpened[index]) return;
+      document.getElementById(`gift-confirm-${index}`).classList.add('hidden');
+    }
+
+    function confirmOpenGift(index) {
+      if (giftOpened[index]) return;
+      giftOpened[index] = true;
+
+      document.getElementById(`gift-confirm-${index}`).classList.add('hidden');
+      document.getElementById(`gift-reveal-${index}`).classList.remove('hidden');
+
+      const card = document.getElementById(`gift-card-${index}`);
+      const boxBtn = document.getElementById(`gift-box-btn-${index}`);
+      card.classList.add('is-locked');
+      boxBtn.disabled = true;
+      boxBtn.classList.remove('cursor-pointer');
+      boxBtn.classList.add('opacity-65', 'scale-90', 'transition-all', 'duration-500');
+
+      playGiftChime();
+      launchConfetti();
+    }
+
+    // 8-song playlist data
     const playlist = [
       { title: 'River', artist: 'Joni Mitchell', year: '1971', ytId: '3XLeIYkYRcE', spotlight: false, note: 'A quiet winter classic.' },
       { title: 'Have Yourself a Merry Little Christmas', artist: 'Phoebe Bridgers', year: '2018', ytId: '7yR2n6kA2s8', spotlight: false, note: 'Soft and steady for late nights.' },
@@ -525,7 +762,7 @@
             class="track-btn ${activeClass} w-full text-left px-7 py-4 flex items-center justify-between hover:bg-forest/5 transition-colors cursor-pointer"
           >
             <div class="flex items-baseline gap-5">
-              <span class="font-script text-2xl text-crimson">${num}</span>
+              <span class="font-display text-sm text-crimson">${num}</span>
               <div>
                 <p class="font-medium text-forest text-sm">${track.title}${badge}</p>
                 <p class="text-[11px] uppercase tracking-[0.14em] text-forest/55 mt-0.5">${track.artist}</p>
@@ -569,13 +806,6 @@
       iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: command, args: [] }), '*');
       isPlaying = !isPlaying;
       document.getElementById('play-toggle-btn').textContent = isPlaying ? 'Pause' : 'Play';
-    }
-
-    function toggleHint(card, text) {
-      const hint = card.querySelector('.hint-text');
-      hint.textContent = text;
-      hint.classList.remove('text-forest/65');
-      hint.classList.add('text-forest', 'font-medium');
     }
 
     renderTrackList();
