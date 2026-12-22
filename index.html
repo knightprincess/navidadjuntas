@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAVIDAD · РОЖДЕСТВО — For Tati</title>
+  <title>NAVIDAD · РОЖДЕСТВО — Aile y Tati</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -15,6 +15,7 @@
         extend: {
           fontFamily: {
             display: ['"Unbounded"', 'sans-serif'],
+            script: ['"Alex Brush"', 'cursive'],
             serif: ['"Cormorant Garamond"', 'serif'],
             sans: ['"Inter"', 'sans-serif'],
           },
@@ -48,7 +49,6 @@
       background-size: 24px 24px;
     }
 
-    /* Slightly scaled down for balance and breathing room */
     .hero-navidad {
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
@@ -113,14 +113,17 @@
       transform: scale(1.22) translateY(-2px);
       box-shadow: 0 10px 20px rgba(19, 59, 46, 0.22);
     }
+
+    /* Labels appear ONLY on hover */
     .ornament-label {
-      opacity: 0.72;
-      transform: translateY(0);
-      transition: opacity 0.25s ease, color 0.25s ease;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
       pointer-events: none;
     }
     .ornament-link:hover .ornament-label {
       opacity: 1;
+      transform: translateY(0);
       color: #D93829;
     }
 
@@ -172,6 +175,11 @@
       box-shadow: 0 24px 50px -24px rgba(19, 59, 46, 0.25);
     }
 
+    .track-btn.is-active {
+      background-color: rgba(19, 59, 46, 0.08);
+      border-left: 3px solid #D93829;
+    }
+
     @media (max-width: 899px) {
       #desktop-guard { display: flex !important; }
       #editorial-page { display: none !important; }
@@ -195,10 +203,10 @@
     <header class="w-full px-10 lg:px-16 pt-7 pb-4 flex items-center justify-between relative z-40">
       <a href="#top" class="inline-flex items-center gap-3 group" onmouseenter="playNote(0)">
         <span class="w-2.5 h-2.5 rounded-full bg-crimson inline-block transition-transform group-hover:scale-125"></span>
-        <span class="font-serif italic text-xl text-forest tracking-wide">para Tati</span>
+        <span class="font-sans text-[11px] font-bold tracking-[0.22em] uppercase text-forest">AILE Y TATI</span>
       </a>
 
-      <!-- Centered/Balanced Ornament Baubles ("Pelotitas") with Soft Melody -->
+      <!-- Bolitas Navigation with Hover-Only Labels & Soft Melody -->
       <nav aria-label="Section navigation" class="ornament-nav">
         <a href="#top" class="ornament-link" onmouseenter="playNote(0)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
@@ -227,12 +235,12 @@
     <main id="top" class="relative flex flex-col items-center justify-center px-10 lg:px-16 py-10 min-h-[82vh]">
       <div class="relative w-full max-w-[1440px] mx-auto flex flex-col items-center justify-center py-14">
 
-        <!-- Two Larger Background Postcards (Hover brings each to the front) -->
+        <!-- Background Postcards from IMAGESNAVIDAD -->
         <div class="pointer-events-none absolute inset-0 z-10">
           <figure class="postcard-backdrop postcard-ba pointer-events-auto cursor-pointer absolute top-2 left-[1%] lg:left-[3%] w-72 lg:w-80 bg-white/95 p-3 pb-5 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#F7E6C4]">
               <img
-                src="IMAGES/ba-1.jpg"
+                src="IMAGESNAVIDAD/01.jpg"
                 alt="Christmas in Buenos Aires"
                 class="w-full h-full object-cover"
                 onload="this.nextElementSibling.style.display='none'"
@@ -254,7 +262,7 @@
           <figure class="postcard-backdrop postcard-uu pointer-events-auto cursor-pointer absolute bottom-0 right-[1%] lg:right-[3%] w-72 lg:w-80 bg-white/95 p-3 pb-5 border border-forest/10">
             <div class="relative aspect-[4/3] w-full overflow-hidden bg-sky">
               <img
-                src="IMAGES/uu-1.jpg"
+                src="IMAGESNAVIDAD/02.jpg"
                 alt="Christmas in Ulan-Ude"
                 class="w-full h-full object-cover"
                 onload="this.nextElementSibling.style.display='none'"
@@ -274,13 +282,12 @@
           </figure>
         </div>
 
-        <!-- Soft Veil for Crisp Readability -->
         <div
           aria-hidden="true"
           class="pointer-events-none absolute inset-x-16 inset-y-8 z-15 rounded-full bg-cream/65 blur-3xl"
         ></div>
 
-        <!-- Foreground Editorial Titles -->
+        <!-- Foreground Titles + Small Scripted Subtitle -->
         <div class="title-reveal relative z-20 text-center select-none px-6 py-4 pointer-events-none">
           <h1 class="hero-navidad text-forest drop-shadow-[0_2px_18px_rgba(250,247,242,0.95)]">
             NAVIDAD
@@ -288,7 +295,7 @@
           <h2 class="hero-russian text-crimson mt-2 drop-shadow-[0_2px_14px_rgba(250,247,242,0.95)]">
             РОЖДЕСТВО
           </h2>
-          <p class="font-serif italic text-3xl lg:text-4xl text-forest/85 tracking-wide mt-5">
+          <p class="font-script text-2xl lg:text-3xl text-forest/80 tracking-normal mt-2">
             navidad juntas
           </p>
         </div>
@@ -299,7 +306,7 @@
     <section id="voice" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end">
         <div class="col-span-7">
-          <p class="font-serif italic text-2xl text-crimson mb-2">chapter i</p>
+          <p class="font-script text-3xl text-crimson mb-1">chapter i</p>
           <h2 class="section-display text-forest">A Little Piece of My Voice</h2>
         </div>
         <div class="col-span-5 text-right">
@@ -324,71 +331,79 @@
       </div>
     </section>
 
-    <!-- SECTION 2: SONGS FOR OUR WINTER & SUMMER -->
+    <!-- SECTION 2: SONGS FOR OUR WINTER & SUMMER (8 Tracks + Right YouTube Player) -->
     <section id="playlist" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end mb-12">
         <div class="col-span-7">
-          <p class="font-serif italic text-2xl text-crimson mb-2">chapter ii</p>
+          <p class="font-script text-3xl text-crimson mb-1">chapter ii</p>
           <h2 class="section-display text-forest">Songs for Our Winter &amp; Summer</h2>
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            Songs I carried through my heat while thinking of your snow—plus the one from my favorite Christmas movie that you asked to watch with me.
+            Eight tracks for the season—including the song from my favorite Christmas movie that you want to watch with me.
           </p>
         </div>
       </div>
 
       <div class="grid grid-cols-12 gap-8 items-start">
-        <div class="col-span-7 bg-white/85 border border-forest/12 divide-y divide-forest/10">
-          <div class="px-8 py-5 flex items-center justify-between">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif italic text-2xl text-crimson">01</span>
-              <div>
-                <p class="font-medium text-forest text-base">River</p>
-                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Joni Mitchell</p>
-              </div>
-            </div>
-            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1971</span>
-          </div>
-          <div class="px-8 py-5 flex items-center justify-between">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif italic text-2xl text-crimson">02</span>
-              <div>
-                <p class="font-medium text-forest text-base">Have Yourself a Merry Little Christmas</p>
-                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Phoebe Bridgers</p>
-              </div>
-            </div>
-            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">2018</span>
-          </div>
-          <div class="px-8 py-5 flex items-center justify-between">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif italic text-2xl text-crimson">03</span>
-              <div>
-                <p class="font-medium text-forest text-base">A Long December</p>
-                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Counting Crows</p>
-              </div>
-            </div>
-            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1996</span>
-          </div>
-          <div class="px-8 py-5 flex items-center justify-between">
-            <div class="flex items-baseline gap-5">
-              <span class="font-serif italic text-2xl text-crimson">04</span>
-              <div>
-                <p class="font-medium text-forest text-base">Last Christmas</p>
-                <p class="text-xs uppercase tracking-[0.14em] text-forest/55 mt-0.5">Wham!</p>
-              </div>
-            </div>
-            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">1984</span>
-          </div>
-        </div>
+        <!-- Left: 8-Song List -->
+        <div id="track-list" class="col-span-7 bg-white/85 border border-forest/12 divide-y divide-forest/10"></div>
 
-        <aside class="col-span-5 bg-forest text-cream p-9 shadow-[0_24px_60px_-24px_rgba(19,59,46,0.38)]">
-          <p class="font-serif italic text-xl text-blush">our movie night song</p>
-          <h3 class="font-display text-2xl uppercase tracking-tight mt-2 leading-tight">
-            The Song Waiting for Us
-          </h3>
-          <p class="mt-4 text-sm text-cream/85 leading-relaxed">
-            Replace this note with the exact song and Christmas movie you shared that you want to watch together—saved here until we finally press play side by side.
+        <!-- Right: Rectangle YouTube Player + Navigation Controls -->
+        <aside class="col-span-5 bg-forest text-cream p-7 border border-forest/20 shadow-[0_24px_60px_-24px_rgba(19,59,46,0.38)] sticky top-24">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div>
+              <p id="player-tag" class="font-script text-2xl text-blush leading-none">playlist track</p>
+              <h3 id="player-title" class="font-display text-lg uppercase tracking-tight mt-1.5 leading-snug">
+                River
+              </h3>
+              <p id="player-artist" class="text-xs uppercase tracking-[0.14em] text-cream/70 mt-0.5">
+                Joni Mitchell · 1971
+              </p>
+            </div>
+            <span id="player-index" class="text-xs font-semibold uppercase tracking-[0.18em] text-blush/90">01 / 08</span>
+          </div>
+
+          <!-- Embedded YouTube Video Rectangle -->
+          <div class="relative aspect-video w-full bg-ink/80 border border-cream/15 overflow-hidden mb-5">
+            <iframe
+              id="yt-player"
+              src="https://www.youtube.com/embed/3XLeIYkYRcE?rel=0&enablejsapi=1"
+              title="Christmas Playlist Player"
+              class="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <!-- Previous / Play-Toggle / Next Controls -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              onclick="prevTrack()"
+              class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] border border-cream/25 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              id="play-toggle-btn"
+              onclick="togglePlayTrack()"
+              class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] bg-crimson text-cream hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              Play
+            </button>
+            <button
+              type="button"
+              onclick="nextTrack()"
+              class="py-2.5 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] border border-cream/25 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+            >
+              Next →
+            </button>
+          </div>
+
+          <p id="player-note" class="mt-4 text-xs text-cream/75 leading-relaxed">
+            Tip: Replace each <code>ytId</code> in the script below with the exact YouTube video IDs from your playlist.
           </p>
         </aside>
       </div>
@@ -398,7 +413,7 @@
     <section id="gifts" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end mb-12">
         <div class="col-span-7">
-          <p class="font-serif italic text-2xl text-crimson mb-2">chapter iii</p>
+          <p class="font-script text-3xl text-crimson mb-1">chapter iii</p>
           <h2 class="section-display text-forest">Two Things Waiting for You</h2>
         </div>
         <div class="col-span-5">
@@ -414,7 +429,7 @@
           onclick="toggleHint(this, 'First gift: tucked safely away for the day I finally get to hug you in person.')"
           class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
         >
-          <p class="font-serif italic text-2xl text-crimson">keepsake i</p>
+          <p class="font-script text-3xl text-crimson">keepsake i</p>
           <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
           <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
         </button>
@@ -424,7 +439,7 @@
           onclick="toggleHint(this, 'Second gift: chosen just to make your milder spring or autumn days feel a little warmer.')"
           class="gift-card text-left bg-white/85 border border-forest/15 p-10 cursor-pointer"
         >
-          <p class="font-serif italic text-2xl text-crimson">keepsake ii</p>
+          <p class="font-script text-3xl text-crimson">keepsake ii</p>
           <p class="font-display text-2xl text-forest uppercase mt-1">Wrapped &amp; Kept Safe</p>
           <p class="hint-text mt-4 text-sm text-forest/65 leading-relaxed">Click to read a quiet hint.</p>
         </button>
@@ -438,7 +453,7 @@
         <span class="text-crimson font-bold">↔</span>
         <span>Ulan-Ude 51.8°N</span>
       </div>
-      <div class="font-serif italic text-lg normal-case tracking-normal text-forest">
+      <div class="font-script text-2xl normal-case tracking-normal text-forest">
         with all my love, Aile
       </div>
     </footer>
@@ -480,12 +495,90 @@
       osc.stop(now + 0.6);
     }
 
+    // 8-song playlist data (replace ytId values with your exact YouTube video IDs)
+    const playlist = [
+      { title: 'River', artist: 'Joni Mitchell', year: '1971', ytId: '3XLeIYkYRcE', spotlight: false, note: 'A quiet winter classic.' },
+      { title: 'Have Yourself a Merry Little Christmas', artist: 'Phoebe Bridgers', year: '2018', ytId: '7yR2n6kA2s8', spotlight: false, note: 'Soft and steady for late nights.' },
+      { title: 'A Long December', artist: 'Counting Crows', year: '1996', ytId: '1D5PtydeLq4', spotlight: false, note: 'Holding on until better days.' },
+      { title: 'Last Christmas', artist: 'Wham!', year: '1984', ytId: 'E8gmARGvPlI', spotlight: false, note: 'A little warmth for the season.' },
+      { title: 'Fairytale of New York', artist: 'The Pogues & Kirsty MacColl', year: '1987', ytId: 'j9jbdgZidu8', spotlight: false, note: 'Bittersweet and honest.' },
+      { title: 'Snowman', artist: 'Sia', year: '2017', ytId: 'gSet7dKUEZI', spotlight: false, note: 'Playful enough to smile at the snow.' },
+      { title: 'Christmas (Baby Please Come Home)', artist: 'Darlene Love', year: '1963', ytId: '4kowvTjBOKM', spotlight: false, note: 'Big summer-in-winter energy.' },
+      { title: 'Movie Night Song (Edit Me)', artist: 'Your Favorite Christmas Movie', year: 'Us', ytId: 'aAkJeGsVk-o', spotlight: true, note: 'The song from the movie you want to watch with me.' }
+    ];
+
+    let currentTrack = 0;
+    let isPlaying = false;
+
+    function renderTrackList() {
+      const container = document.getElementById('track-list');
+      container.innerHTML = playlist.map((track, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const activeClass = i === currentTrack ? 'is-active' : '';
+        const badge = track.spotlight
+          ? '<span class="ml-2 text-[10px] font-bold uppercase tracking-[0.14em] px-2 py-0.5 bg-forest text-blush">Movie</span>'
+          : '';
+        return `
+          <button
+            type="button"
+            onclick="selectTrack(${i}, true)"
+            class="track-btn ${activeClass} w-full text-left px-7 py-4 flex items-center justify-between hover:bg-forest/5 transition-colors cursor-pointer"
+          >
+            <div class="flex items-baseline gap-5">
+              <span class="font-script text-2xl text-crimson">${num}</span>
+              <div>
+                <p class="font-medium text-forest text-sm">${track.title}${badge}</p>
+                <p class="text-[11px] uppercase tracking-[0.14em] text-forest/55 mt-0.5">${track.artist}</p>
+              </div>
+            </div>
+            <span class="text-xs uppercase tracking-[0.16em] text-forest/50">${track.year}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTrack(index, autoplay = false) {
+      currentTrack = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrack];
+      const iframe = document.getElementById('yt-player');
+
+      isPlaying = autoplay;
+      iframe.src = `https://www.youtube.com/embed/${track.ytId}?rel=0&enablejsapi=1&autoplay=${autoplay ? 1 : 0}`;
+
+      document.getElementById('player-tag').textContent = track.spotlight ? 'movie spotlight' : 'playlist track';
+      document.getElementById('player-title').textContent = track.title;
+      document.getElementById('player-artist').textContent = `${track.artist} · ${track.year}`;
+      document.getElementById('player-index').textContent = `${String(currentTrack + 1).padStart(2, '0')} / 08`;
+      document.getElementById('player-note').textContent = track.note;
+      document.getElementById('play-toggle-btn').textContent = isPlaying ? 'Pause' : 'Play';
+
+      renderTrackList();
+    }
+
+    function prevTrack() {
+      selectTrack(currentTrack - 1, true);
+    }
+
+    function nextTrack() {
+      selectTrack(currentTrack + 1, true);
+    }
+
+    function togglePlayTrack() {
+      const iframe = document.getElementById('yt-player');
+      const command = isPlaying ? 'pauseVideo' : 'playVideo';
+      iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: command, args: [] }), '*');
+      isPlaying = !isPlaying;
+      document.getElementById('play-toggle-btn').textContent = isPlaying ? 'Pause' : 'Play';
+    }
+
     function toggleHint(card, text) {
       const hint = card.querySelector('.hint-text');
       hint.textContent = text;
       hint.classList.remove('text-forest/65');
       hint.classList.add('text-forest', 'font-medium');
     }
+
+    renderTrackList();
   </script>
 </body>
 </html>
