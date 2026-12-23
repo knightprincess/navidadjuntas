@@ -171,33 +171,13 @@
       border-left: 3px solid #D93829;
     }
 
-    /* Playful Gift Box Wrapping */
-    .gift-stage {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    /* Bare wrapped gift images (no box, no card background) */
+    .gift-img-btn {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
     }
-    .gift-stage:hover:not(.is-locked) {
-      transform: translateY(-6px);
-      box-shadow: 0 28px 60px -24px rgba(19, 59, 46, 0.28);
-    }
-
-    .gift-box-crimson {
-      background: linear-gradient(145deg, #FF7A6D 0%, #D93829 58%, #9A1E14 100%);
-      box-shadow: inset 3px 3px 10px rgba(255, 255, 255, 0.42), 0 18px 34px -14px rgba(217, 56, 41, 0.45);
-    }
-
-    .gift-box-sky {
-      background: linear-gradient(145deg, #FFFFFF 0%, #DCEBF2 56%, #7FA8BC 100%);
-      box-shadow: inset 3px 3px 10px rgba(255, 255, 255, 0.72), 0 18px 34px -14px rgba(19, 59, 46, 0.24);
-    }
-
-    @keyframes giftWiggle {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      25% { transform: rotate(-3deg) scale(1.02); }
-      50% { transform: rotate(3deg) scale(1.03); }
-      75% { transform: rotate(-2deg) scale(1.01); }
-    }
-    .gift-wiggle {
-      animation: giftWiggle 0.45s ease;
+    .gift-img-btn:hover {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 20px 28px rgba(19, 59, 46, 0.18));
     }
 
     /* Confetti burst */
@@ -448,156 +428,87 @@
       </div>
     </section>
 
-    <!-- SECTION 3: PHYSICAL GIFTS WAITING FOR YOU -->
+    <!-- SECTION 3: GIFTS WAITING FOR YOU -->
     <section id="gifts" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
-      <div class="grid grid-cols-12 gap-12 items-end mb-12">
+      <div class="grid grid-cols-12 gap-12 items-end mb-14">
         <div class="col-span-7">
           <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson mb-2">gift 03</p>
-          <h2 class="section-display text-forest">Physical Gifts Waiting for You</h2>
+          <h2 class="section-display text-forest">Gifts Waiting for You</h2>
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            You're my family too—so I bought you two real presents waiting safely for the day we meet. Click each gift to reveal the shapes.
+            You're my family too—so I picked two real presents waiting safely for the day we meet.
           </p>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-10">
-        <!-- Gift 1: Crimson & Gold Ribbon -->
-        <div id="gift-card-0" class="gift-stage bg-white/90 border border-forest/15 p-9 flex flex-col items-center text-center relative">
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson mb-6">gift one</p>
-
+      <!-- Bare wrapped gift images side by side (no boxes or cards behind them) -->
+      <div class="flex items-start justify-center gap-24">
+        <div class="flex flex-col items-center">
           <button
             type="button"
-            id="gift-box-btn-0"
-            onclick="handleGiftClick(0)"
-            class="group relative w-44 h-44 cursor-pointer focus:outline-none"
+            onclick="askOpenGift(0)"
+            class="gift-img-btn cursor-pointer focus:outline-none bg-transparent border-0 p-0"
             aria-label="Open first wrapped gift"
           >
-            <!-- Bow -->
-            <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
-              <span class="w-8 h-6 rounded-full border-4 border-gold bg-cream/80 -rotate-12"></span>
-              <span class="w-4 h-4 rounded-full bg-gold z-10"></span>
-              <span class="w-8 h-6 rounded-full border-4 border-gold bg-cream/80 rotate-12"></span>
-            </div>
-            <!-- Lid -->
-            <div class="gift-box-crimson w-full h-11 rounded-md border border-forest/15 relative z-10 flex items-center justify-center">
-              <span class="w-8 h-full bg-gold/95"></span>
-            </div>
-            <!-- Body -->
-            <div class="gift-box-crimson w-40 mx-auto h-32 -mt-1 rounded-b-md border border-forest/15 relative flex items-center justify-center">
-              <span class="w-8 h-full bg-gold/95"></span>
-            </div>
+            <img
+              src="IMAGESNAVIDAD/abrir01.png"
+              alt="Wrapped gift one"
+              class="w-64 h-64 object-contain"
+              onerror="this.outerHTML='<div class=&quot;w-64 h-64 flex items-center justify-center text-xs uppercase tracking-[0.18em] text-forest/60 border border-dashed border-forest/25&quot;>IMAGESNAVIDAD/abrir01.png</div>'"
+            />
           </button>
 
-          <!-- One-time confirmation prompt -->
-          <div id="gift-confirm-0" class="hidden mt-6 bg-cream border border-forest/15 px-5 py-4 w-full max-w-sm">
-            <p class="text-sm font-medium text-forest">Do you really want to know? (One-time peek)</p>
-            <div class="mt-3 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onclick="confirmOpenGift(0)"
-                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] bg-forest text-cream hover:bg-crimson transition-colors cursor-pointer"
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                onclick="cancelOpenGift(0)"
-                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] border border-forest/25 text-forest hover:bg-forest/5 transition-colors cursor-pointer"
-              >
-                No
-              </button>
-            </div>
-          </div>
-
-          <!-- Revealed shape hint (stays locked after Yes) -->
-          <div id="gift-reveal-0" class="hidden mt-6 w-full max-w-sm bg-cream border border-forest/15 p-4">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-blush/55 border border-forest/10 flex items-center justify-center">
-              <img
-                src="IMAGESNAVIDAD/gift-1-shape.png"
-                alt="Shape hint for first gift"
-                class="w-full h-full object-contain"
-                onload="this.nextElementSibling.style.display='none'"
-                onerror="this.style.display='none'"
-              />
-              <svg viewBox="0 0 260 150" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="64" y="28" width="132" height="94" rx="18" fill="#133B2E" fill-opacity="0.14" stroke="#133B2E" stroke-dasharray="6 6" stroke-width="2.5"/>
-                <circle cx="130" cy="75" r="24" fill="#D93829" fill-opacity="0.22"/>
-              </svg>
-            </div>
-            <p class="mt-3 text-xs uppercase tracking-[0.16em] text-forest/75 font-semibold">
-              Peeked once · Shape clue unlocked
-            </p>
+          <div id="gift-ask-0" class="hidden mt-4 flex items-center gap-3">
+            <span class="font-serif italic text-xl text-forest/85">open really?</span>
+            <button
+              type="button"
+              onclick="revealGiftImage(0)"
+              class="px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson hover:underline cursor-pointer"
+            >
+              yes
+            </button>
+            <button
+              type="button"
+              onclick="closeGiftAsk(0)"
+              class="px-2 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-forest/55 hover:text-forest cursor-pointer"
+            >
+              no
+            </button>
           </div>
         </div>
 
-        <!-- Gift 2: Sky/Cream & Blush Ribbon -->
-        <div id="gift-card-1" class="gift-stage bg-white/90 border border-forest/15 p-9 flex flex-col items-center text-center relative">
-          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-forest mb-6">gift two</p>
-
+        <div class="flex flex-col items-center">
           <button
             type="button"
-            id="gift-box-btn-1"
-            onclick="handleGiftClick(1)"
-            class="group relative w-44 h-44 cursor-pointer focus:outline-none"
+            onclick="askOpenGift(1)"
+            class="gift-img-btn cursor-pointer focus:outline-none bg-transparent border-0 p-0"
             aria-label="Open second wrapped gift"
           >
-            <!-- Bow -->
-            <div class="absolute -top-5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
-              <span class="w-8 h-6 rounded-full border-4 border-blush bg-cream/90 -rotate-12"></span>
-              <span class="w-4 h-4 rounded-full bg-crimson z-10"></span>
-              <span class="w-8 h-6 rounded-full border-4 border-blush bg-cream/90 rotate-12"></span>
-            </div>
-            <!-- Lid -->
-            <div class="gift-box-sky w-full h-11 rounded-md border border-forest/15 relative z-10 flex items-center justify-center">
-              <span class="w-8 h-full bg-blush/95"></span>
-            </div>
-            <!-- Body -->
-            <div class="gift-box-sky w-40 mx-auto h-32 -mt-1 rounded-b-md border border-forest/15 relative flex items-center justify-center">
-              <span class="w-8 h-full bg-blush/95"></span>
-            </div>
+            <img
+              src="IMAGESNAVIDAD/abrir02.png"
+              alt="Wrapped gift two"
+              class="w-64 h-64 object-contain"
+              onerror="this.outerHTML='<div class=&quot;w-64 h-64 flex items-center justify-center text-xs uppercase tracking-[0.18em] text-forest/60 border border-dashed border-forest/25&quot;>IMAGESNAVIDAD/abrir02.png</div>'"
+            />
           </button>
 
-          <!-- One-time confirmation prompt -->
-          <div id="gift-confirm-1" class="hidden mt-6 bg-cream border border-forest/15 px-5 py-4 w-full max-w-sm">
-            <p class="text-sm font-medium text-forest">Do you really want to know? (One-time peek)</p>
-            <div class="mt-3 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onclick="confirmOpenGift(1)"
-                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] bg-forest text-cream hover:bg-crimson transition-colors cursor-pointer"
-              >
-                Yes
-              </button>
-              <button
-                type="button"
-                onclick="cancelOpenGift(1)"
-                class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] border border-forest/25 text-forest hover:bg-forest/5 transition-colors cursor-pointer"
-              >
-                No
-              </button>
-            </div>
-          </div>
-
-          <!-- Revealed shape hint (stays locked after Yes) -->
-          <div id="gift-reveal-1" class="hidden mt-6 w-full max-w-sm bg-cream border border-forest/15 p-4">
-            <div class="aspect-[16/10] w-full overflow-hidden bg-sky/55 border border-forest/10 flex items-center justify-center">
-              <img
-                src="IMAGESNAVIDAD/gift-2-shape.png"
-                alt="Shape hint for second gift"
-                class="w-full h-full object-contain"
-                onload="this.nextElementSibling.style.display='none'"
-                onerror="this.style.display='none'"
-              />
-              <svg viewBox="0 0 260 150" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="130" cy="75" rx="68" ry="40" fill="#133B2E" fill-opacity="0.14" stroke="#133B2E" stroke-dasharray="6 6" stroke-width="2.5"/>
-                <circle cx="130" cy="75" r="18" fill="#E5B853" fill-opacity="0.32"/>
-              </svg>
-            </div>
-            <p class="mt-3 text-xs uppercase tracking-[0.16em] text-forest/75 font-semibold">
-              Peeked once · Shape clue unlocked
-            </p>
+          <div id="gift-ask-1" class="hidden mt-4 flex items-center gap-3">
+            <span class="font-serif italic text-xl text-forest/85">open really?</span>
+            <button
+              type="button"
+              onclick="revealGiftImage(1)"
+              class="px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-crimson hover:underline cursor-pointer"
+            >
+              yes
+            </button>
+            <button
+              type="button"
+              onclick="closeGiftAsk(1)"
+              class="px-2 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-forest/55 hover:text-forest cursor-pointer"
+            >
+              no
+            </button>
           </div>
         </div>
       </div>
@@ -614,6 +525,35 @@
         with all my love, Aile
       </div>
     </footer>
+  </div>
+
+  <!-- Gift Lightbox Modal (click anywhere outside or Close to dismiss) -->
+  <div
+    id="gift-lightbox"
+    onclick="closeGiftLightbox()"
+    class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-xs flex items-center justify-center p-10 cursor-pointer"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="relative max-w-2xl w-full bg-cream p-6 border border-forest/15 shadow-2xl cursor-default"
+    >
+      <div class="flex items-center justify-between mb-4">
+        <span id="lightbox-label" class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson">Gift</span>
+        <button
+          type="button"
+          onclick="closeGiftLightbox()"
+          class="text-[11px] font-bold uppercase tracking-[0.18em] text-forest hover:text-crimson cursor-pointer"
+        >
+          Close ×
+        </button>
+      </div>
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Revealed gift"
+        class="w-full max-h-[72vh] object-contain mx-auto"
+      />
+    </div>
   </div>
 
   <script>
@@ -658,7 +598,6 @@
       osc.stop(now + 0.6);
     }
 
-    // Soft surprise chime when opening a gift
     function playGiftChime() {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
@@ -679,7 +618,6 @@
       });
     }
 
-    // Light pastel & gold confetti burst
     function launchConfetti() {
       const palette = ['#D93829', '#133B2E', '#E5B853', '#F4D8D4', '#DCEBF2'];
       for (let i = 0; i < 42; i++) {
@@ -696,41 +634,37 @@
       }
     }
 
-    // One-time gift reveal state
-    const giftOpened = [false, false];
+    const giftFiles = [
+      { src: 'IMAGESNAVIDAD/regalo01.png', label: 'Gift 01' },
+      { src: 'IMAGESNAVIDAD/regalo02.png', label: 'Gift 02' }
+    ];
 
-    function handleGiftClick(index) {
-      if (giftOpened[index]) return;
-      const boxBtn = document.getElementById(`gift-box-btn-${index}`);
-      const confirmBox = document.getElementById(`gift-confirm-${index}`);
-      boxBtn.classList.remove('gift-wiggle');
-      void boxBtn.offsetWidth;
-      boxBtn.classList.add('gift-wiggle');
-      confirmBox.classList.remove('hidden');
+    function askOpenGift(index) {
+      document.getElementById(`gift-ask-${index}`).classList.remove('hidden');
     }
 
-    function cancelOpenGift(index) {
-      if (giftOpened[index]) return;
-      document.getElementById(`gift-confirm-${index}`).classList.add('hidden');
+    function closeGiftAsk(index) {
+      document.getElementById(`gift-ask-${index}`).classList.add('hidden');
     }
 
-    function confirmOpenGift(index) {
-      if (giftOpened[index]) return;
-      giftOpened[index] = true;
-
-      document.getElementById(`gift-confirm-${index}`).classList.add('hidden');
-      document.getElementById(`gift-reveal-${index}`).classList.remove('hidden');
-
-      const card = document.getElementById(`gift-card-${index}`);
-      const boxBtn = document.getElementById(`gift-box-btn-${index}`);
-      card.classList.add('is-locked');
-      boxBtn.disabled = true;
-      boxBtn.classList.remove('cursor-pointer');
-      boxBtn.classList.add('opacity-65', 'scale-90', 'transition-all', 'duration-500');
-
+    function revealGiftImage(index) {
+      closeGiftAsk(index);
+      const gift = giftFiles[index];
+      document.getElementById('lightbox-label').textContent = gift.label;
+      document.getElementById('lightbox-img').src = gift.src;
+      document.getElementById('gift-lightbox').classList.remove('hidden');
       playGiftChime();
       launchConfetti();
     }
+
+    function closeGiftLightbox() {
+      document.getElementById('gift-lightbox').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeGiftLightbox();
+    });
 
     // 8-song playlist data
     const playlist = [
