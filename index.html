@@ -363,7 +363,7 @@
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            Eight tracks for the season—including the song from my favorite Christmas movie that you want to watch with me.
+            Eight tracks for this season, I love christmas songs and they are a lot of good songs I didnt include because I wanted one type of feeling for this playlist, and there is even the song from my favorite christmas movie that we want to watch together, love actually
           </p>
         </div>
       </div>
@@ -422,7 +422,7 @@
           </div>
 
           <p id="player-note" class="mt-4 text-xs text-cream/75 leading-relaxed">
-            This was a hard December for both of us, though we had good ones too—now we have each other, so we just get through December until good times and a good life catch up.
+            this was a hard december for both of us, but i also belive we had some Good ones, and now i have you and you have me so we just have get through december and Good times and Good things and a Good life Will catch up to us
           </p>
         </aside>
       </div>
@@ -437,7 +437,7 @@
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            You're my family too—so I picked two real presents waiting safely for the day we meet.
+            You're my family too, and of course I got you some presents, it's more details since it's been a bit hard, but I thought it was cute and fun, so I picked these two, i'll let you know when they arrive
           </p>
         </div>
       </div>
@@ -460,7 +460,7 @@
           </button>
 
           <div id="gift-ask-0" class="hidden mt-4 flex items-center gap-3">
-            <span class="font-serif italic text-xl text-forest/85">open really?</span>
+            <span class="font-script text-3xl text-forest/90">peek inside?</span>
             <button
               type="button"
               onclick="revealGiftImage(0)"
@@ -494,7 +494,7 @@
           </button>
 
           <div id="gift-ask-1" class="hidden mt-4 flex items-center gap-3">
-            <span class="font-serif italic text-xl text-forest/85">open really?</span>
+            <span class="font-script text-3xl text-forest/90">peek inside?</span>
             <button
               type="button"
               onclick="revealGiftImage(1)"
@@ -638,12 +638,25 @@
       { src: 'IMAGESNAVIDAD/regalo01.png', label: 'Gift 01' },
       { src: 'IMAGESNAVIDAD/regalo02.png', label: 'Gift 02' }
     ];
+    const giftAskTimers = [null, null];
 
     function askOpenGift(index) {
-      document.getElementById(`gift-ask-${index}`).classList.remove('hidden');
+      const askEl = document.getElementById(`gift-ask-${index}`);
+      askEl.classList.remove('hidden');
+
+      if (giftAskTimers[index]) {
+        clearTimeout(giftAskTimers[index]);
+      }
+      giftAskTimers[index] = setTimeout(() => {
+        closeGiftAsk(index);
+      }, 5000);
     }
 
     function closeGiftAsk(index) {
+      if (giftAskTimers[index]) {
+        clearTimeout(giftAskTimers[index]);
+        giftAskTimers[index] = null;
+      }
       document.getElementById(`gift-ask-${index}`).classList.add('hidden');
     }
 
@@ -674,7 +687,7 @@
         year: '2020',
         ytId: 'wNfK819vnrQ',
         spotlight: false,
-        note: 'This was a hard December for both of us, though we had good ones too—now we have each other, so we just get through December until good times and a good life catch up.'
+        note: 'this was a hard december for both of us, but i also belive we had some Good ones, and now i have you and you have me so we just have get through december and Good times and Good things and a Good life Will catch up to us'
       },
       {
         title: 'A Spaceman Came Travelling',
@@ -690,7 +703,7 @@
         year: '2006',
         ytId: 'HCEZOppYjds',
         spotlight: false,
-        note: "Don't forget: I love, I love, I love you."
+        note: "Don't forget, I love, I love, I love you."
       },
       {
         title: 'Do They Know It’s Christmas?',
@@ -698,7 +711,7 @@
         year: '2011',
         ytId: 'Dc8U3a9AbhY',
         spotlight: false,
-        note: 'Glee means a lot to me—one of my only two physical CDs is Glee: The Music, The Christmas Album, Volume 2—and it lifts the playlist.'
+        note: 'Glee means a lot to me, one of my only two physical CDs is Glee: The Music, The Christmas Album, Volume 2, and it lifts the playlist.'
       },
       {
         title: 'White Wine in the Sun',
@@ -706,7 +719,7 @@
         year: '2009',
         ytId: 'Udq55m2sWsw',
         spotlight: false,
-        note: 'Makes me cry every time—imagining a family that loves you enough to wait for you in the sun is so sweet.'
+        note: 'Makes me cry every time, imagining a family that loves you enough to wait for you in the sun is so sweet.'
       },
       {
         title: 'Listen, the Snow Is Falling',
@@ -714,7 +727,7 @@
         year: '1989',
         ytId: 'RGY_b093UR4',
         spotlight: false,
-        note: 'Quiet, hazy winter stillness—like watching snow fall through a window when words feel heavy.'
+        note: 'Quiet, hazy winter stillness, like watching snow fall through a window when words feel heavy.'
       },
       {
         title: 'The Little Drummer Boy',
@@ -730,7 +743,7 @@
         year: '1966',
         ytId: 'u90beUXTKwo',
         spotlight: true,
-        note: 'When I first heard it I fell in love with the song—years of Beach Boys and oldies still mean everything to me.'
+        note: 'When I first heard it I fell in love with the song, years of Beach Boys and oldies still mean everything to me.'
       }
     ];
 
