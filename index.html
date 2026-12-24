@@ -121,6 +121,8 @@
     .ornament-label {
       opacity: 0;
       transform: translateY(-4px);
+      text-shadow: none;
+      box-shadow: none;
       transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease;
       pointer-events: none;
     }
@@ -128,6 +130,8 @@
       opacity: 1;
       transform: translateY(0);
       color: #D93829;
+      text-shadow: none;
+      box-shadow: none;
     }
 
     /* Postcards sitting behind the title, popping forward on hover */
@@ -183,11 +187,11 @@
       filter: drop-shadow(0 20px 28px rgba(19, 59, 46, 0.18));
     }
 
-    /* Handwriting-like legible letter styling */
+    /* Clean, legible letter styling using Inter */
     .letter-handwriting {
       font-family: 'Inter', sans-serif;
       font-style: normal;
-      font-weight: 350;
+      font-weight: 400;
       font-size: 1.05rem;
       line-height: 1.75;
       letter-spacing: -0.005em;
@@ -402,7 +406,7 @@
             Merry Christmas. I write this to you because lately everything has felt so heavy, and even when we’re both drained or talking past each other, I need you to know you’re still the person I want to show up for. I know how lonely and exhausting these last weeks have been for you, and I know you’re sitting with all of that pressure by yourself, but even then I’m still here next to you.
           </p>
           <p>
-            I’m still here. Even when the distance between us feels like too much, even when my own body and head are a mess, and even when I can’t fix everything in a message, I see how hard you’ve been trying, and the thoughts that make you feel like you’re failing, you’re not. You’re not a failure. You’re just carrying way too much at once, and it makes sense that you’re tired and at a capacity.
+            I’m still here. Even with the distance between us feels too much, even when my own body and head are a mess, and even when I can’t fix everything in a message, I see how hard you’ve been trying, and the thoughts that make you feel like you’re failing, you’re not. You’re not a failure. You’re just carrying way too much at once, and it makes sense that you’re tired and at a capacity.
           </p>
           <p>
             I know I’ve been busy lately, and I know I haven’t always given you the energy or time you deserve because of everything going on, still, I want you to feel accompanied by me, not alone. This Christmas isn’t what we’ve pictured yet, and it hurts not having time physically together, or even having a current video or call to hold onto right now, but it’s still ours. I love it, I love every moment with you, the honest talks, the tired attitude and the real you, even when you don’t feel good in your own skin and body, I love you and all that is you.
@@ -662,6 +666,36 @@
       osc.stop(now + 0.6);
     }
 
+    function playEnvelopeSound() {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      [783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+        const start = now + i * 0.055;
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.018, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(start);
+        osc.stop(start + 0.24);
+      });
+    }
+
     function playGiftChime() {
       const ctx = ensureAudioCtx();
       if (!ctx) return;
@@ -685,7 +719,7 @@
     function openChristmasLetter() {
       document.getElementById('envelope-closed').classList.add('hidden');
       document.getElementById('letter-card').classList.remove('hidden');
-      playGiftChime();
+      playEnvelopeSound();
     }
 
     function closeChristmasLetter() {
