@@ -183,6 +183,24 @@
       filter: drop-shadow(0 20px 28px rgba(19, 59, 46, 0.18));
     }
 
+    /* Handwriting-like legible letter styling */
+    .letter-handwriting {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 1.55rem;
+      line-height: 1.65;
+      letter-spacing: 0.01em;
+    }
+
+    @keyframes letterUnfold {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .letter-unfold {
+      animation: letterUnfold 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
     /* Confetti burst */
     .confetti-piece {
       position: fixed;
@@ -242,7 +260,7 @@
         <a href="#voice" class="ornament-link" onmouseenter="playNote(1)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
           <span class="pelotita w-7 h-7 rounded-full bg-gradient-to-br from-[#347D64] via-forest to-[#092119] border border-forest/20"></span>
-          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">My Voice</span>
+          <span class="ornament-label mt-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest">Letter</span>
         </a>
         <a href="#playlist" class="ornament-link" onmouseenter="playNote(2)">
           <span class="w-px h-2.5 bg-forest/30 -mb-px"></span>
@@ -328,39 +346,76 @@
       </div>
     </main>
 
-    <!-- SECTION 1: VOICE NOTE -->
+    <!-- SECTION 1: CHRISTMAS LETTER -->
     <section id="voice" class="relative z-20 max-w-[1240px] w-full mx-auto px-10 lg:px-16 py-24 border-t border-forest/12">
       <div class="grid grid-cols-12 gap-12 items-end mb-12">
         <div class="col-span-7">
           <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-crimson mb-2">gift 01</p>
-          <h2 class="section-display text-forest">A Voice Note From Me</h2>
+          <h2 class="section-display text-forest">A Christmas Letter</h2>
         </div>
         <div class="col-span-5">
           <p class="text-sm text-forest/75 leading-relaxed">
-            Here’s a small letter for you, to remind you that we are here together, this christmas, and for you to listen to my voice, and for you to know my greatest gift is you
+            Here’s a small letter for you, to remind you that we are here together, this christmas, and for you to read my words, and for you to know my greatest gift is you
           </p>
         </div>
       </div>
 
-      <div class="bg-white/85 border border-forest/12 p-10 shadow-[0_24px_60px_-28px_rgba(19,59,46,0.22)]">
-        <div class="flex items-center justify-between gap-4 mb-6">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson">Voice Note</p>
-            <p class="font-serif italic text-3xl text-forest mt-1">Merry Christmas, my love</p>
-          </div>
-          <a
-            href="AUDIO/tati-note.mp3"
-            download="tati-note.mp3"
-            class="px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] border border-forest/25 text-forest hover:bg-forest hover:text-cream transition-colors"
-          >
-            Download MP3
-          </a>
-        </div>
-        <audio controls preload="metadata" class="w-full">
-          <source src="AUDIO/tati-note.mp3" type="audio/mpeg" />
-          Your browser does not support audio playback.
-        </audio>
+      <!-- Closed Envelope State -->
+      <div id="envelope-closed" class="flex flex-col items-center py-6">
+        <button
+          type="button"
+          onclick="openChristmasLetter()"
+          class="gift-img-btn cursor-pointer focus:outline-none bg-transparent border-0 p-0"
+          aria-label="Open Christmas letter envelope"
+        >
+          <img
+            src="IMAGESNAVIDAD/sobre.png"
+            alt="Closed Christmas envelope"
+            class="w-72 h-auto object-contain"
+            onerror="this.outerHTML='<div class=&quot;w-72 h-48 flex items-center justify-center text-xs uppercase tracking-[0.18em] text-forest/60 border border-dashed border-forest/25 bg-white/70&quot;>IMAGESNAVIDAD/sobre.png</div>'"
+          />
+        </button>
+        <span class="mt-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest/80">
+          click envelope to open
+        </span>
       </div>
+
+      <!-- Open Letter Card State -->
+      <article
+        id="letter-card"
+        class="hidden letter-unfold bg-[#FFFDF9] border border-forest/15 p-10 lg:p-14 shadow-[0_24px_60px_-28px_rgba(19,59,46,0.22)] max-w-4xl mx-auto"
+      >
+        <div class="flex items-center justify-between gap-4 pb-6 mb-8 border-b border-forest/10">
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-crimson">Christmas Letter</span>
+          <button
+            type="button"
+            onclick="closeChristmasLetter()"
+            class="text-[11px] font-bold uppercase tracking-[0.18em] text-forest hover:text-crimson cursor-pointer"
+          >
+            Close letter ×
+          </button>
+        </div>
+
+        <div class="letter-handwriting text-forest space-y-6">
+          <p>My love,</p>
+          <p>
+            Merry Christmas. I write this to you because lately everything has felt so heavy, and even when we’re both drained or talking past each other, I need you to know you’re still the person I want to show up for. I know how lonely and exhausting these last weeks have been for you, and I know you’re sitting with all of that pressure by yourself, but even then I’m still here next to you.
+          </p>
+          <p>
+            I’m still here. Even with the distance between us feels too much, even when my own body and head are a mess, and even when I can’t fix everything in a message, I see how hard you’ve been trying, and the thoughts that make you feel like you’re failing, you’re not. You’re not a failure. You’re just carrying way too much at once, and it makes sense that you’re tired and at a capacity.
+          </p>
+          <p>
+            I know I’ve been busy lately, and I know I haven’t always given you the energy or time you deserve because of everything going on, still, I want you to feel accompanied by me, not alone. This Christmas isn’t what we’ve pictured yet, and it hurts not having time physically together, or even having a current video or call to hold onto right now, but it’s still ours. I love it, I love every moment with you, the honest talks, the tired attitude and the real you, even when you don’t feel good in your own skin and body, I love you and all that is you.
+          </p>
+          <p>
+            I want you to feel a little lighter, a little more rested, and a little less alone, even across all this distance. Thank you for staying in my life and sharing this Christmas with me.
+          </p>
+          <p class="pt-2">
+            Te amo mucho<br />
+            Aile
+          </p>
+        </div>
+      </article>
     </section>
 
     <!-- SECTION 2: A CHRISTMAS PLAYLIST -->
@@ -627,6 +682,17 @@
       });
     }
 
+    function openChristmasLetter() {
+      document.getElementById('envelope-closed').classList.add('hidden');
+      document.getElementById('letter-card').classList.remove('hidden');
+      playGiftChime();
+    }
+
+    function closeChristmasLetter() {
+      document.getElementById('letter-card').classList.add('hidden');
+      document.getElementById('envelope-closed').classList.remove('hidden');
+    }
+
     function launchConfetti() {
       const palette = ['#D93829', '#133B2E', '#E5B853', '#F4D8D4', '#DCEBF2'];
       for (let i = 0; i < 42; i++) {
@@ -685,7 +751,10 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeGiftLightbox();
+      if (e.key === 'Escape') {
+        closeGiftLightbox();
+        closeChristmasLetter();
+      }
     });
 
     // 8-song playlist data in exact URL order (Phoebe Bridgers first, Chris de Burgh second)
